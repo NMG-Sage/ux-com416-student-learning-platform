@@ -1,0 +1,2593 @@
+<!DOCTYPE html><html lang="en-GB" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbour Learn — Student Online Learning Prototype</title>
+  <!-- Official Bulma v1 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+  <style data-stitch-css-vh="bef284b118ef4ac1===
+    /* Brand &amp; WCAG 2.2 AA Palette Overrides for Bulma v1 */
+    :root {
+      --brand-crimson: #b91c3b;
+      --brand-crimson-dark: #93132d;
+      --brand-slate: #242d3c;
+      --brand-slate-deep: #18202c;
+      --surface-bg: #f4f6f9;
+      --text-strong: #1e293b;
+      --text-muted: #475569;
+
+      /* Bulma v1 CSS variables */
+      --bulma-primary-h: 348deg;
+      --bulma-primary-s: 74%;
+      --bulma-primary-l: 42%;
+      --bulma-link-h: 217deg;
+      --bulma-link-s: 71%;
+      --bulma-link-l: 40%;
+      --bulma-body-background-color: var(--surface-bg);
+      --bulma-body-color: var(--text-strong);
+      --bulma-family-primary: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    /* WCAG 2.2 AA Button Contrast Overrides */
+    .button.is-primary:not(.is-outlined):not(.is-light) {
+      background-color: var(--brand-crimson);
+      border-color: var(--brand-crimson);
+      color: #ffffff;
+    }
+    .button.is-primary:not(.is-outlined):not(.is-light):hover {
+      background-color: var(--brand-crimson-dark);
+      border-color: var(--brand-crimson-dark);
+      color: #ffffff;
+    }
+    .button.is-primary.is-outlined {
+      color: var(--brand-crimson-dark);
+      border-color: var(--brand-crimson-dark);
+    }
+    .button.is-primary.is-outlined:hover {
+      background-color: var(--brand-crimson);
+      border-color: var(--brand-crimson);
+      color: #ffffff;
+    }
+    .button.is-ghost,
+    .card-footer-item.button {
+      color: #1d4ed8;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--surface-bg);
+      color: var(--text-strong);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1 0 auto;
+    }
+
+    /* Accessible visible keyboard focus */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 0.75rem 1rem;
+      z-index: 100;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
+
+    /* Top Navigation Bar */
+    .app-navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .app-navbar .navbar-item.is-active-screen {
+      color: var(--brand-crimson);
+      font-weight: 700;
+      border-bottom: 3px solid var(--brand-crimson);
+      background-color: #fff5f7;
+    }
+
+    /* Welcome Hero Banner (Clean-room inspiration from Dashboard screenshot) */
+    .welcome-hero {
+      background: linear-gradient(135deg, var(--brand-slate) 0%, #334155 65%, #475569 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .welcome-hero .title,
+    .welcome-hero .subtitle {
+      color: #ffffff;
+    }
+
+    /* Subtle ambient backdrop so 40% glass containers read clearly */
+    body {
+      background: linear-gradient(135deg, #e5ecf6 0%, #f4f6f9 50%, #e9eff8 100%);
+    }
+
+    /* Beveled Edges on All Containers */
+    .box,
+    .card,
+    .welcome-hero,
+    .course-banner,
+    .notification {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.75) !important;
+      border-bottom-color: rgba(148, 163, 184, 0.55) !important;
+      border-right-color: rgba(148, 163, 184, 0.45) !important;
+      box-shadow:
+        0 4px 16px rgba(15, 23, 42, 0.07),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+        inset -1px -1px 0 rgba(148, 163, 184, 0.25) !important;
+    }
+    .welcome-hero,
+    .course-banner {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+      border-bottom-color: rgba(15, 23, 42, 0.45) !important;
+      border-right-color: rgba(15, 23, 42, 0.35) !important;
+      box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.14),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.25),
+        inset -1px -1px 0 rgba(15, 23, 42, 0.35) !important;
+    }
+
+    /* 40% Glass Effect for Deadlines Timeline &amp; Course Overview Containers */
+    #container-timeline &gt; .box,
+    #container-courses &gt; .box,
+    #timeline-list .box,
+    #home-courses-container .course-card,
+    #home-courses-container .box {
+      background-color: rgba(255, 255, 255, 0.40);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+    }
+
+    /* Course Cover SVG Art */
+    .course-cover-svg {
+      display: block;
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    /* Course Card Interactive Polish */
+    .course-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+    }
+    .course-card:hover {
+      background-color: rgba(255, 255, 255, 0.58);
+      transform: translateY(-2px);
+    }
+    .course-card .card-content {
+      flex: 1 0 auto;
+    }
+
+    /* Compact Density Mode (toggled in Settings) */
+    body.is-compact-density .section {
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+    }
+    body.is-compact-density .box,
+    body.is-compact-density .card-content {
+      padding: 0.875rem;
+    }
+
+    /* Screen visibility */
+    .app-screen {
+      display: none;
+    }
+    .app-screen.is-active {
+      display: block;
+    }
+
+    /* Toast notification container */
+    .toast-region {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      max-width: 380px;
+      width: calc(100% - 2.5rem);
+    }
+
+    /* Footer styling */
+    .app-footer {
+      background-color: var(--brand-slate-deep);
+      color: #e2e8f0;
+      padding: 2.5rem 1.5rem 2rem;
+      margin-top: 2rem;
+    }
+    .app-footer a {
+      color: #e2e8f0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .app-footer a:hover {
+      color: #ffffff;
+    }
+    .app-footer .footer-heading {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Course header banner */
+    .course-banner {
+      background: linear-gradient(135deg, var(--brand-slate) 0%, #3b485e 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .course-banner .title,
+    .course-banner .subtitle {
+      color: #ffffff;
+    }
+
+    /* Muted text with guaranteed AA contrast */
+    .text-muted-aa {
+      color: var(--text-muted);
+    }
+  ">
+    /* Brand & WCAG 2.2 AA Palette Overrides for Bulma v1 */
+    :root {
+      --brand-crimson: #b91c3b;
+      --brand-crimson-dark: #93132d;
+      --brand-slate: #242d3c;
+      --brand-slate-deep: #18202c;
+      --surface-bg: #f4f6f9;
+      --text-strong: #1e293b;
+      --text-muted: #475569;
+
+      /* Bulma v1 CSS variables */
+      --bulma-primary-h: 348deg;
+      --bulma-primary-s: 74%;
+      --bulma-primary-l: 42%;
+      --bulma-link-h: 217deg;
+      --bulma-link-s: 71%;
+      --bulma-link-l: 40%;
+      --bulma-body-background-color: var(--surface-bg);
+      --bulma-body-color: var(--text-strong);
+      --bulma-family-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    /* WCAG 2.2 AA Button Contrast Overrides */
+    .button.is-primary:not(.is-outlined):not(.is-light) {
+      background-color: var(--brand-crimson);
+      border-color: var(--brand-crimson);
+      color: #ffffff;
+    }
+    .button.is-primary:not(.is-outlined):not(.is-light):hover {
+      background-color: var(--brand-crimson-dark);
+      border-color: var(--brand-crimson-dark);
+      color: #ffffff;
+    }
+    .button.is-primary.is-outlined {
+      color: var(--brand-crimson-dark);
+      border-color: var(--brand-crimson-dark);
+    }
+    .button.is-primary.is-outlined:hover {
+      background-color: var(--brand-crimson);
+      border-color: var(--brand-crimson);
+      color: #ffffff;
+    }
+    .button.is-ghost,
+    .card-footer-item.button {
+      color: #1d4ed8;
+    }
+
+    html, body {
+      min-height: 1024px;
+      background-color: var(--surface-bg);
+      color: var(--text-strong);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1 0 auto;
+    }
+
+    /* Accessible visible keyboard focus */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 0.75rem 1rem;
+      z-index: 100;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
+
+    /* Top Navigation Bar */
+    .app-navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .app-navbar .navbar-item.is-active-screen {
+      color: var(--brand-crimson);
+      font-weight: 700;
+      border-bottom: 3px solid var(--brand-crimson);
+      background-color: #fff5f7;
+    }
+
+    /* Welcome Hero Banner (Clean-room inspiration from Dashboard screenshot) */
+    .welcome-hero {
+      background: linear-gradient(135deg, var(--brand-slate) 0%, #334155 65%, #475569 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .welcome-hero .title,
+    .welcome-hero .subtitle {
+      color: #ffffff;
+    }
+
+    /* Subtle ambient backdrop so 40% glass containers read clearly */
+    body {
+      background: linear-gradient(135deg, #e5ecf6 0%, #f4f6f9 50%, #e9eff8 100%);
+    }
+
+    /* Beveled Edges on All Containers */
+    .box,
+    .card,
+    .welcome-hero,
+    .course-banner,
+    .notification {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.75) !important;
+      border-bottom-color: rgba(148, 163, 184, 0.55) !important;
+      border-right-color: rgba(148, 163, 184, 0.45) !important;
+      box-shadow:
+        0 4px 16px rgba(15, 23, 42, 0.07),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+        inset -1px -1px 0 rgba(148, 163, 184, 0.25) !important;
+    }
+    .welcome-hero,
+    .course-banner {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+      border-bottom-color: rgba(15, 23, 42, 0.45) !important;
+      border-right-color: rgba(15, 23, 42, 0.35) !important;
+      box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.14),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.25),
+        inset -1px -1px 0 rgba(15, 23, 42, 0.35) !important;
+    }
+
+    /* 40% Glass Effect for Deadlines Timeline & Course Overview Containers */
+    #container-timeline > .box,
+    #container-courses > .box,
+    #timeline-list .box,
+    #home-courses-container .course-card,
+    #home-courses-container .box {
+      background-color: rgba(255, 255, 255, 0.40);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+    }
+
+    /* Course Cover SVG Art */
+    .course-cover-svg {
+      display: block;
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    /* Course Card Interactive Polish */
+    .course-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+    }
+    .course-card:hover {
+      background-color: rgba(255, 255, 255, 0.58);
+      transform: translateY(-2px);
+    }
+    .course-card .card-content {
+      flex: 1 0 auto;
+    }
+
+    /* Compact Density Mode (toggled in Settings) */
+    body.is-compact-density .section {
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+    }
+    body.is-compact-density .box,
+    body.is-compact-density .card-content {
+      padding: 0.875rem;
+    }
+
+    /* Screen visibility */
+    .app-screen {
+      display: none;
+    }
+    .app-screen.is-active {
+      display: block;
+    }
+
+    /* Toast notification container */
+    .toast-region {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      max-width: 380px;
+      width: calc(100% - 2.5rem);
+    }
+
+    /* Footer styling */
+    .app-footer {
+      background-color: var(--brand-slate-deep);
+      color: #e2e8f0;
+      padding: 2.5rem 1.5rem 2rem;
+      margin-top: 2rem;
+    }
+    .app-footer a {
+      color: #e2e8f0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .app-footer a:hover {
+      color: #ffffff;
+    }
+    .app-footer .footer-heading {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Course header banner */
+    .course-banner {
+      background: linear-gradient(135deg, var(--brand-slate) 0%, #3b485e 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .course-banner .title,
+    .course-banner .subtitle {
+      color: #ffffff;
+    }
+
+    /* Muted text with guaranteed AA contrast */
+    .text-muted-aa {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ==================== GLOBAL HEADER & NAVIGATION ==================== -->
+  <header>
+    <nav class="navbar app-navbar" aria-label="Main navigation">
+      <div class="container is-max-widescreen">
+        <div class="navbar-brand">
+          <a class="navbar-item has-text-weight-bold" href="#home" data-nav="home" aria-label="Harbour Learn Home">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" class="mr-2">
+              <circle cx="14" cy="14" r="13" fill="#b91c3b"></circle>
+              <path d="M8 10h12v2.5H8zm0 4.5h9V17H8zm0 4.5h12v2.5H8z" fill="#ffffff"></path>
+            </svg>
+            <span style="color: #1e293b;">Harbour Learn</span>
+          </a>
+
+          <button type="button" class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="primary-navbar-menu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div id="primary-navbar-menu" class="navbar-menu">
+          <div class="navbar-start">
+            <a class="navbar-item is-active-screen" href="#home" data-nav="home">Home</a>
+            <a class="navbar-item" href="#library" data-nav="library">Library</a>
+            <a class="navbar-item" href="#settings" data-nav="settings">Settings</a>
+            <a class="navbar-item" href="#courses" data-nav="courses">Course pages</a>
+            <a class="navbar-item" href="#timetable" data-nav="timetable">Time table</a>
+          </div>
+
+          <div class="navbar-end">
+            <div class="navbar-item">
+              <button type="button" class="button is-small is-light" data-unimplemented="Notifications panel">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="mr-1">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span>Alerts</span>
+              </button>
+            </div>
+            <div class="navbar-item">
+              <span class="tag is-dark is-medium">Alex Taylor (Student)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="section pt-5 pb-6">
+    <div class="container is-max-widescreen">
+
+      <!-- Breadcrumb Trail -->
+      <nav class="breadcrumb mb-4" aria-label="Breadcrumb">
+        <ul id="app-breadcrumb">
+          <li class="is-active"><a href="#home" aria-current="page">Home</a></li>
+        </ul>
+      </nav>
+
+      <!-- ==================== SCREEN 1: HOME ==================== -->
+      <section id="screen-home" class="app-screen is-active" aria-labelledby="home-heading">
+        <!-- Welcome Banner -->
+        <div id="home-welcome-banner" class="welcome-hero p-5 mb-5">
+          <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap" style="gap: 1rem;">
+            <div>
+              <p class="is-size-7 has-text-uppercase has-text-weight-semibold mb-1" style="color: #cbd5e1; letter-spacing: 0.05em;">Academic Year 2026/27 • Semester 1</p>
+              <h1 id="home-heading" class="title is-3 mb-1">Welcome back, Alex Taylor</h1>
+              <p class="subtitle is-6 mb-0" style="color: #e2e8f0;">BSc (Hons) Computer Science • Harbourside University</p>
+            </div>
+            <div class="buttons">
+              <button type="button" class="button is-light is-small" data-nav="timetable">
+                Check in to today&#39;s classes
+              </button>
+              <button type="button" class="button is-primary is-small" data-nav="settings">
+                Customise layout
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dismissible Student Notice -->
+        <div id="home-notice" class="notification is-info is-light mb-5" role="region" aria-label="University announcement">
+          <button type="button" class="delete" aria-label="Dismiss announcement" id="dismiss-home-notice"></button>
+          <p class="has-text-weight-bold mb-1">Winter break MFA &amp; submission reminder</p>
+          <p class="is-size-7">Please verify your backup phone number before 18 December 2026 so you can still access course materials and submit coursework off-campus. <a href="#settings" data-nav="settings" class="has-text-weight-semibold">Review account preferences</a>.</p>
+        </div>
+
+        <!-- Customisable Container Wrapper (Order & Layout controlled by Settings and quick controls) -->
+        <div id="home-containers-wrapper" class="columns is-multiline">
+
+          <!-- Container A: Deadlines Timeline -->
+          <div id="container-timeline" class="column is-12">
+            <div class="box">
+              <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4" style="gap: 0.75rem;">
+                <div>
+                  <h2 class="title is-4 mb-1">Deadlines Timeline</h2>
+                  <p class="is-size-7 text-muted-aa">Select any deadline to view assessment details, weighting, and submission options.</p>
+                </div>
+                <div class="is-flex is-align-items-center is-flex-wrap-wrap" style="gap: 0.5rem;">
+                  <div class="field mb-0">
+                    <label for="timeline-filter" class="label is-sr-only">Filter deadlines by timeframe</label>
+                    <div class="control">
+                      <div class="select is-small">
+                        <select id="timeline-filter">
+                          <option value="all">All upcoming</option>
+                          <option value="7days">Next 14 days</option>
+                          <option value="pending">Action required</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field mb-0">
+                    <label for="timeline-search" class="label is-sr-only">Search deadlines</label>
+                    <div class="control">
+                      <input id="timeline-search" class="input is-small" type="search" placeholder="Search deadlines...">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="timeline-list" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Container B: Course Overview -->
+          <div id="container-courses" class="column is-12">
+            <div class="box">
+              <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4" style="gap: 0.75rem;">
+                <div>
+                  <h2 class="title is-4 mb-1">Course Overview</h2>
+                  <p class="is-size-7 text-muted-aa">Select a course card to open its modules, assessments, and participants.</p>
+                </div>
+
+                <div class="is-flex is-align-items-center is-flex-wrap-wrap" style="gap: 0.5rem;">
+                  <div class="field mb-0">
+                    <label for="course-filter" class="label is-sr-only">Filter courses</label>
+                    <div class="control">
+                      <div class="select is-small">
+                        <select id="course-filter">
+                          <option value="all">All courses</option>
+                          <option value="active">Semester 1 (Active)</option>
+                          <option value="upcoming">Semester 2 (Upcoming)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="field mb-0">
+                    <label for="course-search" class="label is-sr-only">Search courses</label>
+                    <div class="control">
+                      <input id="course-search" class="input is-small" type="search" placeholder="Search courses...">
+                    </div>
+                  </div>
+
+                  <div class="field mb-0">
+                    <label for="quick-layout-select" class="label is-sr-only">Course container layout</label>
+                    <div class="control">
+                      <div class="select is-small">
+                        <select id="quick-layout-select">
+                          <option value="grid">Layout: Card Grid</option>
+                          <option value="list">Layout: List View</option>
+                          <option value="summary">Layout: Compact Summary</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="home-courses-container" aria-live="polite"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: LIBRARY ==================== -->
+      <section id="screen-library" class="app-screen" aria-labelledby="library-heading">
+        <div class="box mb-5">
+          <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4" style="gap: 1rem;">
+            <div>
+              <h1 id="library-heading" class="title is-3 mb-1">University Library &amp; Study Resources</h1>
+              <p class="subtitle is-6 text-muted-aa mb-0">Search reading lists, e-books, and academic referencing guides.</p>
+            </div>
+            <button type="button" class="button is-light is-small" data-unimplemented="Book a library study room">
+              Book a study room
+            </button>
+          </div>
+
+          <div class="columns is-vcentered">
+            <div class="column is-6">
+              <div class="field">
+                <label for="library-search" class="label">Search catalogue</label>
+                <div class="control">
+                  <input id="library-search" class="input" type="search" placeholder="Search by title, author, or module code (e.g. COM416)...">
+                </div>
+              </div>
+            </div>
+            <div class="column is-4">
+              <div class="field">
+                <label for="library-subject" class="label">Filter by subject</label>
+                <div class="control">
+                  <div class="select is-fullwidth">
+                    <select id="library-subject">
+                      <option value="all">All subjects</option>
+                      <option value="UX Design">UX Design (COM416)</option>
+                      <option value="Programming">Programming (COM411)</option>
+                      <option value="Networks">Networks &amp; Security (COM412)</option>
+                      <option value="Study Skills">Referencing &amp; Study Skills</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-2">
+              <div class="field">
+                <label class="label"> </label>
+                <div class="control">
+                  <button type="button" id="library-saved-only-btn" class="button is-fullwidth is-light" aria-pressed="false">
+                    Saved only
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs is-boxed mt-3" role="tablist" aria-label="Library resource categories">
+            <ul>
+              <li class="is-active"><a href="#lib-all" role="tab" aria-selected="true" data-lib-tab="all">All resources</a></li>
+              <li><a href="#lib-ebooks" role="tab" aria-selected="false" data-lib-tab="E-book">E-books</a></li>
+              <li><a href="#lib-journals" role="tab" aria-selected="false" data-lib-tab="Journal">Journals</a></li>
+              <li><a href="#lib-guides" role="tab" aria-selected="false" data-lib-tab="Subject Guide">Subject Guides</a></li>
+            </ul>
+          </div>
+
+          <div id="library-results" class="columns is-multiline" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: SETTINGS ==================== -->
+      <section id="screen-settings" class="app-screen" aria-labelledby="settings-heading">
+        <div class="columns">
+          <div class="column is-8 is-offset-2">
+            <div class="box">
+              <h1 id="settings-heading" class="title is-3 mb-1">Dashboard &amp; Container Layout Settings</h1>
+              <p class="subtitle is-6 text-muted-aa mb-5">Customise how containers are arranged and displayed on your Home dashboard.</p>
+
+              <form id="settings-form" novalidate>
+                <div class="field mb-5">
+                  <label for="setting-course-layout" class="label">Course Overview container layout</label>
+                  <div class="control">
+                    <div class="select is-fullwidth">
+                      <select id="setting-course-layout">
+                        <option value="grid">Card Grid (3 columns on laptop)</option>
+                        <option value="list">List View (detailed horizontal rows)</option>
+                        <option value="summary">Compact Summary (minimal rows)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="help text-muted-aa">Changes how course title cards are presented on the Home screen.</p>
+                </div>
+
+                <fieldset class="field mb-5">
+                  <legend class="label">Dashboard container arrangement</legend>
+                  <div class="control">
+                    <label class="radio mr-4">
+                      <input type="radio" name="dashboardArrangement" value="timeline-first" checked>
+                      Deadlines Timeline first, then Course Overview
+                    </label><br>
+                    <label class="radio mr-4 mt-2">
+                      <input type="radio" name="dashboardArrangement" value="courses-first">
+                      Course Overview first, then Deadlines Timeline
+                    </label><br>
+                    <label class="radio mt-2">
+                      <input type="radio" name="dashboardArrangement" value="side-by-side">
+                      Side-by-side split (Timeline left, Courses right on laptop)
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field mb-5">
+                  <legend class="label">Spacing density</legend>
+                  <div class="control">
+                    <label class="radio mr-4">
+                      <input type="radio" name="densityMode" value="comfortable" checked>
+                      Comfortable (default breathing room)
+                    </label>
+                    <label class="radio">
+                      <input type="radio" name="densityMode" value="compact">
+                      Compact (fits more items on screen)
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field mb-5">
+                  <legend class="label">Visible dashboard containers</legend>
+                  <div class="control">
+                    <label class="checkbox is-block mb-2">
+                      <input type="checkbox" id="setting-show-welcome" checked>
+                      Show Welcome Banner
+                    </label>
+                    <label class="checkbox is-block mb-2">
+                      <input type="checkbox" id="setting-show-timeline" checked>
+                      Show Deadlines Timeline container
+                    </label>
+                    <label class="checkbox is-block">
+                      <input type="checkbox" id="setting-show-progress" checked>
+                      Show completion progress bars on course cards
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="buttons">
+                  <button type="submit" class="button is-primary">Save layout preferences</button>
+                  <button type="button" id="settings-apply-view-home" class="button is-link is-light">Save &amp; view Home</button>
+                  <button type="button" id="settings-restore-defaults" class="button is-light">Restore defaults</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: COURSE PAGES ==================== -->
+      <section id="screen-courses" class="app-screen" aria-labelledby="course-page-heading">
+        <!-- Course Pages Landing: All Courses Directory -->
+        <div id="courses-directory-view">
+          <div class="box mb-5">
+            <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4" style="gap: 1rem;">
+              <div>
+                <h1 id="courses-directory-heading" class="title is-3 mb-1">All Courses &amp; Modules</h1>
+                <p class="subtitle is-6 text-muted-aa mb-0">Select any course card to open its modules, assessments, and participants.</p>
+              </div>
+              <div class="is-flex is-align-items-center is-flex-wrap-wrap" style="gap: 0.5rem;">
+                <div class="field mb-0">
+                  <label for="directory-filter" class="label is-sr-only">Filter courses by semester</label>
+                  <div class="control">
+                    <div class="select is-small">
+                      <select id="directory-filter">
+                        <option value="all">All semesters</option>
+                        <option value="active">Semester 1 (Active)</option>
+                        <option value="upcoming">Semester 2 (Upcoming)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="field mb-0">
+                  <label for="directory-search" class="label is-sr-only">Search all courses</label>
+                  <div class="control">
+                    <input id="directory-search" class="input is-small" type="search" placeholder="Search courses...">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="courses-directory-grid" class="columns is-multiline" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Single Course Detail View -->
+        <div id="course-detail-view" hidden>
+          <!-- Course Banner + Switcher -->
+          <div class="course-banner mb-4">
+            <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap" style="gap: 1rem;">
+              <div>
+                <button type="button" id="btn-back-to-courses" class="button is-small is-light mb-2">
+                  ← All courses
+                </button>
+                <p id="course-banner-code" class="is-size-7 has-text-weight-semibold mb-1" style="color: #cbd5e1;">COM416_A_SEM1_2026/27</p>
+                <h1 id="course-page-heading" class="title is-3 mb-1">User Experience (COM416)</h1>
+                <p id="course-banner-meta" class="subtitle is-6 mb-0" style="color: #e2e8f0;">Module Leader: Dr Martin Reid • 28 Sep 2026 – 17 Jan 2027</p>
+              </div>
+              <div class="field mb-0">
+                <label for="course-switcher" class="label is-size-7 mb-1" style="color: #e2e8f0;">Switch course</label>
+                <div class="control">
+                  <div class="select is-small">
+                    <select id="course-switcher"></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Primary Tabs: Modules & Topics / Assessments / Participants & Roles -->
+          <div class="box">
+            <div class="tabs is-boxed mb-4" role="tablist" aria-label="Course sections">
+              <ul>
+                <li class="is-active"><a href="#course-tab-modules" role="tab" aria-selected="true" data-course-tab="modules">Modules &amp; Topics</a></li>
+                <li><a href="#course-tab-assessments" role="tab" aria-selected="false" data-course-tab="assessments">Assessments</a></li>
+                <li><a href="#course-tab-participants" role="tab" aria-selected="false" data-course-tab="participants">Participants &amp; Roles</a></li>
+              </ul>
+            </div>
+
+          <!-- Tab Panel 1: Modules & Topics -->
+          <div id="course-panel-modules" role="tabpanel">
+            <div class="columns">
+              <div class="column is-4">
+                <aside class="menu" aria-label="Course topics">
+                  <p class="menu-label">Topics &amp; Weeks</p>
+                  <ul id="course-topic-menu" class="menu-list"></ul>
+                </aside>
+              </div>
+              <div class="column is-8">
+                <div id="course-topic-detail" class="content box has-background-light" style="border: 1px solid #e2e8f0;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Panel 2: Assessments -->
+          <div id="course-panel-assessments" role="tabpanel" hidden>
+            <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4" style="gap: 0.75rem;">
+              <div>
+                <h2 class="title is-4 mb-1">Course Assessments</h2>
+                <p class="is-size-7 text-muted-aa">View briefs, save drafts, or submit coursework. You can withdraw and edit drafts before the deadline.</p>
+              </div>
+            </div>
+            <div id="course-assessments-list"></div>
+          </div>
+
+          <!-- Tab Panel 3: Participants & Roles -->
+          <div id="course-panel-participants" role="tabpanel" hidden>
+            <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4" style="gap: 0.75rem;">
+              <div>
+                <h2 class="title is-4 mb-1">Course Participants &amp; Roles</h2>
+                <p class="is-size-7 text-muted-aa">Teaching staff, peer mentors, and enrolled students on this module.</p>
+              </div>
+              <div class="is-flex is-align-items-center is-flex-wrap-wrap" style="gap: 0.5rem;">
+                <div class="field mb-0">
+                  <label for="participant-role-filter" class="label is-sr-only">Filter by role</label>
+                  <div class="control">
+                    <div class="select is-small">
+                      <select id="participant-role-filter">
+                        <option value="all">All roles</option>
+                        <option value="Module Leader">Module Leader</option>
+                        <option value="Lecturer">Lecturer</option>
+                        <option value="Peer Mentor">Peer Mentor</option>
+                        <option value="Student">Student</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="field mb-0">
+                  <label for="participant-search" class="label is-sr-only">Search participants</label>
+                  <div class="control">
+                    <input id="participant-search" class="input is-small" type="search" placeholder="Search name or group...">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="table is-fullwidth is-striped is-hoverable">
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Seminar Group</th>
+                    <th scope="col">Last Active</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="course-participants-tbody"></tbody>
+              </table>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 5: TIME TABLE ==================== -->
+      <section id="screen-timetable" class="app-screen" aria-labelledby="timetable-heading">
+        <div class="box">
+          <div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4" style="gap: 1rem;">
+            <div>
+              <h1 id="timetable-heading" class="title is-3 mb-1">Weekly Timetable &amp; Attendance</h1>
+              <p class="subtitle is-6 text-muted-aa mb-0">Check in to scheduled sessions or record an absence. You can change or undo any entry.</p>
+            </div>
+            <div class="is-flex is-align-items-center is-flex-wrap-wrap" style="gap: 0.5rem;">
+              <div class="field mb-0">
+                <label for="timetable-day-filter" class="label is-sr-only">Filter timetable by day</label>
+                <div class="control">
+                  <div class="select is-small">
+                    <select id="timetable-day-filter">
+                      <option value="all">All week (Mon – Fri)</option>
+                      <option value="Monday">Monday</option>
+                      <option value="Tuesday">Tuesday</option>
+                      <option value="Wednesday">Wednesday</option>
+                      <option value="Thursday">Thursday</option>
+                      <option value="Friday">Friday</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="button is-light is-small" data-unimplemented="Export iCal feed">
+                Export calendar
+              </button>
+            </div>
+          </div>
+
+          <!-- Attendance Summary Bar -->
+          <div id="timetable-summary" class="notification is-light mb-4" style="border: 1px solid #cbd5e1;"></div>
+
+          <div class="table-container">
+            <table class="table is-fullwidth is-hoverable">
+              <thead>
+                <tr>
+                  <th scope="col">Day &amp; Time</th>
+                  <th scope="col">Module &amp; Session</th>
+                  <th scope="col">Room</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Attendance Action</th>
+                </tr>
+              </thead>
+              <tbody id="timetable-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== GLOBAL FOOTER ==================== -->
+  <footer class="app-footer">
+    <div class="container is-max-widescreen">
+      <div class="columns">
+        <div class="column is-3">
+          <p class="footer-heading">Study</p>
+          <ul>
+            <li><a href="#library" data-nav="library">Library &amp; Subject Guides</a></li>
+            <li><a href="#courses" data-nav="courses">Course Pages</a></li>
+            <li><a href="#unimplemented" data-unimplemented="Referencing Guide">Referencing</a></li>
+          </ul>
+        </div>
+        <div class="column is-3">
+          <p class="footer-heading">Organise</p>
+          <ul>
+            <li><a href="#timetable" data-nav="timetable">Timetable &amp; Check-in</a></li>
+            <li><a href="#home" data-nav="home">Deadlines Timeline</a></li>
+            <li><a href="#settings" data-nav="settings">Layout Settings</a></li>
+          </ul>
+        </div>
+        <div class="column is-3">
+          <p class="footer-heading">Support</p>
+          <ul>
+            <li><a href="#unimplemented" data-unimplemented="Student Hub">Student Hub</a></li>
+            <li><a href="#unimplemented" data-unimplemented="Technical Support">Technical Support</a></li>
+            <li><a href="#unimplemented" data-unimplemented="Extenuating Circumstances">Extenuating Circumstances</a></li>
+          </ul>
+        </div>
+        <div class="column is-3">
+          <p class="footer-heading">Prototype Controls</p>
+          <p class="is-size-7 mb-2" style="color: #cbd5e1;">Clean-room UX prototype built with Bulma v1.</p>
+          <a href="#reset" id="reset-prototype-link" class="has-text-weight-bold">Reset prototype</a>
+        </div>
+      </div>
+      <hr style="background-color: #334155; height: 1px; border: none;">
+      <p class="is-size-7" style="color: #cbd5e1;">
+        © 2026 Harbourside University (Prototype) •
+        <a href="#unimplemented" data-unimplemented="Accessibility Statement">Accessibility Statement</a> •
+        <a href="#unimplemented" data-unimplemented="Privacy Policy">Privacy</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Deadline / Assessment Detail & Submission -->
+  <div id="deadline-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="deadline-modal-title">
+    <div class="modal-background" data-close-modal="deadline-modal"></div>
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <p id="deadline-modal-title" class="modal-card-title">Deadline Details</p>
+        <button type="button" class="delete" aria-label="Close modal" data-close-modal="deadline-modal"></button>
+      </header>
+      <section class="modal-card-body">
+        <div id="deadline-modal-content"></div>
+        <hr>
+        <form id="assessment-action-form" novalidate>
+          <div class="field">
+            <label for="submission-note" class="label">Submission file / draft note</label>
+            <div class="control">
+              <input id="submission-note" class="input" type="text" placeholder="e.g. COM416_UX_Report_v2.pdf">
+            </div>
+            <p id="submission-error" class="help is-danger" hidden>Please enter a file name or draft note before saving or submitting.</p>
+          </div>
+          <div class="buttons mt-3">
+            <button type="button" id="btn-save-draft" class="button is-info is-light">Save draft</button>
+            <button type="submit" id="btn-submit-work" class="button is-primary">Submit coursework</button>
+            <button type="button" id="btn-withdraw-work" class="button is-warning is-light" hidden>Withdraw &amp; edit</button>
+          </div>
+        </form>
+      </section>
+      <footer class="modal-card-foot is-justify-content-space-between">
+        <button type="button" id="btn-open-course-from-modal" class="button is-link is-light">Open course page</button>
+        <button type="button" class="button" data-close-modal="deadline-modal">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal 2: Record Absence (Timetable) -->
+  <div id="absence-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="absence-modal-title">
+    <div class="modal-background" data-close-modal="absence-modal"></div>
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <p id="absence-modal-title" class="modal-card-title">Record Absence</p>
+        <button type="button" class="delete" aria-label="Close modal" data-close-modal="absence-modal"></button>
+      </header>
+      <form id="absence-form" novalidate>
+        <section class="modal-card-body">
+          <p id="absence-session-label" class="has-text-weight-semibold mb-4"></p>
+          <div class="field">
+            <label for="absence-reason" class="label">Reason for absence <span aria-hidden="true" style="color: #b91c3b;">*</span></label>
+            <div class="control">
+              <div class="select is-fullwidth">
+                <select id="absence-reason" required>
+                  <option value>-- Select a reason --</option>
+                  <option value="Illness">Illness</option>
+                  <option value="Medical appointment">Medical appointment</option>
+                  <option value="Transport disruption">Transport disruption</option>
+                  <option value="Personal / family emergency">Personal / family emergency</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <p id="absence-error" class="help is-danger" hidden>Please select a reason for your absence.</p>
+          </div>
+          <div class="field">
+            <label for="absence-notes" class="label">Additional notes (optional)</label>
+            <div class="control">
+              <textarea id="absence-notes" class="textarea" rows="3" placeholder="Optional details for your module tutor..."></textarea>
+            </div>
+          </div>
+        </section>
+        <footer class="modal-card-foot">
+          <button type="submit" class="button is-primary">Save absence</button>
+          <button type="button" class="button" data-close-modal="absence-modal">Cancel</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== IN-MEMORY INITIAL DATA ====================
+      function getInitialState() {
+        return {
+          currentScreen: 'home',
+          activeCourseId: null,
+          activeCourseTab: 'modules',
+          activeTopicIndex: 0,
+          showNotice: true,
+          savedLibraryOnly: false,
+          libraryTab: 'all',
+          settings: {
+            courseLayout: 'grid',       // 'grid' | 'list' | 'summary'
+            arrangement: 'timeline-first', // 'timeline-first' | 'courses-first' | 'side-by-side'
+            density: 'comfortable',     // 'comfortable' | 'compact'
+            showWelcome: true,
+            showTimeline: true,
+            showProgress: true
+          },
+          courses: [
+            {
+              id: 'COM416',
+              code: 'COM416_A_SEM1_2026/27',
+              title: 'User Experience (COM416)',
+              term: 'Semester 1',
+              status: 'active',
+              dates: '28 Sep 2026 – 17 Jan 2027',
+              progress: 45,
+              leader: 'Dr Martin Reid',
+              color: '#b91c3b',
+              accent: '#fda4af',
+              summary: 'Human-centred design, user research, prototyping, and WCAG 2.2 accessibility evaluation.',
+              topics: [
+                {
+                  title: 'Module Overview & Teaching Plan',
+                  week: 'Welcome',
+                  completed: true,
+                  body: 'Welcome to COM416 User Experience. This module introduces user-centred design principles, stakeholder analysis, wireframing, and usability testing. Lectures run on Mondays with practical studio labs on Wednesdays.'
+                },
+                {
+                  title: '1–2: User Research & Personas',
+                  week: 'Weeks 1–2',
+                  completed: true,
+                  body: 'Learn how to conduct contextual interviews, synthesise qualitative findings into affinity diagrams, and build evidence-based personas and empathy maps.'
+                },
+                {
+                  title: '3–4: Information Architecture & Journey Mapping',
+                  week: 'Weeks 3–4',
+                  completed: false,
+                  body: 'Map end-to-end student and customer journeys, identify friction points, and structure navigation using card sorting and tree testing.'
+                },
+                {
+                  title: '5–6: Prototyping & Usability Testing',
+                  week: 'Weeks 5–6',
+                  completed: false,
+                  body: 'Build clickable low- and high-fidelity prototypes, write moderated usability test scripts, and measure task completion and accessibility compliance.'
+                }
+              ],
+              assessments: [
+                {
+                  id: 'ASM-COM416-1',
+                  title: 'UX Research & Prototype Report (50%)',
+                  dueDate: '2026-12-18',
+                  dueDisplay: 'Friday, 18 December 2026, 16:00',
+                  weight: '50%',
+                  type: 'Coursework',
+                  status: 'Draft saved',
+                  draftNote: 'COM416_UX_Prototype_Draft1.pdf',
+                  brief: 'Analyse an existing student digital service, conduct user research, and deliver a clickable clean-room prototype with an accompanying 2,000-word UX evaluation report.'
+                },
+                {
+                  id: 'ASM-COM416-2',
+                  title: 'Usability Testing Portfolio (50%)',
+                  dueDate: '2027-01-15',
+                  dueDisplay: 'Friday, 15 January 2027, 16:00',
+                  weight: '50%',
+                  type: 'Portfolio',
+                  status: 'Not started',
+                  draftNote: '',
+                  brief: 'Plan and run 5 moderated usability sessions on your prototype, log severity ratings, and document design iterations.'
+                }
+              ],
+              participants: [
+                { name: 'Dr Martin Reid', role: 'Module Leader', group: 'All groups', active: '2 hours ago' },
+                { name: 'Priya Patel', role: 'Lecturer', group: 'Studio A & B', active: 'Yesterday' },
+                { name: 'Callum Fraser', role: 'Peer Mentor', group: 'Studio A', active: '3 hours ago' },
+                { name: 'Alex Taylor', role: 'Student', group: 'Studio A', active: 'Online now' },
+                { name: 'Hannah Osei', role: 'Student', group: 'Studio A', active: '1 day ago' },
+                { name: 'Liam Gallagher-Smith', role: 'Student', group: 'Studio B', active: '4 hours ago' }
+              ]
+            },
+            {
+              id: 'COM411',
+              code: 'COM411_A_SEM1_2026/27',
+              title: 'Problem Solving Through Programming (COM411)',
+              term: 'Semester 1',
+              status: 'active',
+              dates: '28 Sep 2026 – 17 Jan 2027',
+              progress: 60,
+              leader: 'Dr Eleanor Vance',
+              color: '#1e3a8a',
+              accent: '#93c5fd',
+              summary: 'Algorithmic thinking, control structures, modular Python, and automated unit testing.',
+              topics: [
+                {
+                  title: '1: Algorithms & Pseudocode',
+                  week: 'Week 1',
+                  completed: true,
+                  body: 'Decomposing problems into clear step-by-step algorithms, flowcharts, and complexity basics.'
+                },
+                {
+                  title: '2: Data Structures & Functions',
+                  week: 'Weeks 2–4',
+                  completed: true,
+                  body: 'Working with lists, dictionaries, sets, and writing pure testable functions.'
+                },
+                {
+                  title: '3: File I/O & Error Handling',
+                  week: 'Weeks 5–6',
+                  completed: false,
+                  body: 'Reading CSV/JSON datasets safely and writing defensive try/except blocks.'
+                }
+              ],
+              assessments: [
+                {
+                  id: 'ASM-COM411-1',
+                  title: 'Time-Constrained Coursework 1 (50%)',
+                  dueDate: '2026-12-11',
+                  dueDisplay: 'Friday, 11 December 2026, 16:00',
+                  weight: '50%',
+                  type: 'Coursework',
+                  status: 'Due soon',
+                  draftNote: '',
+                  brief: 'Complete three Python programming tasks under timed conditions and submit via GitHub Classroom.'
+                },
+                {
+                  id: 'ASM-COM411-2',
+                  title: 'Assessment GitHub Declaration',
+                  dueDate: '2027-01-08',
+                  dueDisplay: 'Friday, 8 January 2027, 16:00',
+                  weight: 'Pass/Fail',
+                  type: 'Questionnaire',
+                  status: 'Not started',
+                  draftNote: '',
+                  brief: 'Confirm your GitHub repository handle so automated marking scripts can link your commits.'
+                }
+              ],
+              participants: [
+                { name: 'Dr Eleanor Vance', role: 'Module Leader', group: 'All groups', active: '1 hour ago' },
+                { name: 'Owen Hughes', role: 'Lecturer', group: 'Lab 2', active: '5 hours ago' },
+                { name: 'Alex Taylor', role: 'Student', group: 'Lab 1', active: 'Online now' },
+                { name: 'Sofia Rossi', role: 'Student', group: 'Lab 1', active: '2 days ago' }
+              ]
+            },
+            {
+              id: 'COM412',
+              code: 'COM412_A_SEM1_2026/27',
+              title: 'Introduction to Networks & Security (COM412)',
+              term: 'Semester 1',
+              status: 'active',
+              dates: '28 Sep 2026 – 17 Jan 2027',
+              progress: 35,
+              leader: 'Prof. David Kerr',
+              color: '#0f766e',
+              accent: '#5eead4',
+              summary: 'OSI & TCP/IP models, subnetting, packet analysis, and foundational cyber security.',
+              topics: [
+                {
+                  title: '1: Network Layers & Addressing',
+                  week: 'Weeks 1–3',
+                  completed: true,
+                  body: 'Understanding IPv4/IPv6 addressing, CIDR notation, and how packets traverse routers.'
+                },
+                {
+                  title: '2: Threat Modelling & TLS',
+                  week: 'Weeks 4–6',
+                  completed: false,
+                  body: 'Symmetric vs asymmetric cryptography, TLS handshakes, and common web vulnerabilities.'
+                }
+              ],
+              assessments: [
+                {
+                  id: 'ASM-COM412-1',
+                  title: 'Networks & Security Test 1 (50%)',
+                  dueDate: '2026-12-18',
+                  dueDisplay: 'Friday, 18 December 2026, 16:00',
+                  weight: '50%',
+                  type: 'Online Test',
+                  status: 'Not started',
+                  draftNote: '',
+                  brief: '60-minute online quiz covering subnetting, routing tables, and packet capture interpretation.'
+                }
+              ],
+              participants: [
+                { name: 'Prof. David Kerr', role: 'Module Leader', group: 'All groups', active: '30 mins ago' },
+                { name: 'Alex Taylor', role: 'Student', group: 'Lab B', active: 'Online now' },
+                { name: 'Mei-Ling Chen', role: 'Peer Mentor', group: 'Lab B', active: 'Yesterday' }
+              ]
+            },
+            {
+              id: 'COM419',
+              code: 'COM419_A_SEM2_2026/27',
+              title: 'Web Technologies (COM419)',
+              term: 'Semester 2',
+              status: 'upcoming',
+              dates: '18 Jan 2027 – 17 May 2027',
+              progress: 0,
+              leader: 'Claire Bennett',
+              color: '#6d28d9',
+              accent: '#c4b5fd',
+              summary: 'Semantic HTML5, modern CSS layout, client-side JavaScript, and RESTful APIs.',
+              topics: [
+                {
+                  title: '1: Semantic Markup & Accessibility',
+                  week: 'Semester 2 Preview',
+                  completed: false,
+                  body: 'Preparing your local editor and learning semantic landmarks before Semester 2 begins.'
+                }
+              ],
+              assessments: [
+                {
+                  id: 'ASM-COM419-1',
+                  title: 'Interactive Web Application (100%)',
+                  dueDate: '2027-05-07',
+                  dueDisplay: 'Friday, 7 May 2027, 16:00',
+                  weight: '100%',
+                  type: 'Coursework',
+                  status: 'Not started',
+                  draftNote: '',
+                  brief: 'Design and build a responsive web application using semantic HTML, CSS, and vanilla JavaScript.'
+                }
+              ],
+              participants: [
+                { name: 'Claire Bennett', role: 'Module Leader', group: 'All groups', active: '3 days ago' },
+                { name: 'Alex Taylor', role: 'Student', group: 'Unassigned', active: 'Online now' }
+              ]
+            },
+            {
+              id: 'COM430',
+              code: 'COM430_A_SEM2_2026/27',
+              title: 'Introduction to Databases (COM430)',
+              term: 'Semester 2',
+              status: 'upcoming',
+              dates: '18 Jan 2027 – 17 May 2027',
+              progress: 0,
+              leader: 'Tariq Mahmood',
+              color: '#b45309',
+              accent: '#fcd34d',
+              summary: 'Entity-relationship modelling, normalisation, SQL queries, and transaction safety.',
+              topics: [
+                {
+                  title: '1: Relational Modelling Basics',
+                  week: 'Semester 2 Preview',
+                  completed: false,
+                  body: 'Introduction to primary keys, foreign keys, and 3rd Normal Form.'
+                }
+              ],
+              assessments: [
+                {
+                  id: 'ASM-COM430-1',
+                  title: 'Database Design & SQL Portfolio (100%)',
+                  dueDate: '2027-04-30',
+                  dueDisplay: 'Friday, 30 April 2027, 16:00',
+                  weight: '100%',
+                  type: 'Portfolio',
+                  status: 'Not started',
+                  draftNote: '',
+                  brief: 'Model a university library schema and write 15 verified SQL queries.'
+                }
+              ],
+              participants: [
+                { name: 'Tariq Mahmood', role: 'Module Leader', group: 'All groups', active: '1 week ago' },
+                { name: 'Alex Taylor', role: 'Student', group: 'Unassigned', active: 'Online now' }
+              ]
+            },
+            {
+              id: 'COM432',
+              code: 'COM432_A_SEM2_2026/27',
+              title: 'Data Analysis & Applications (COM432)',
+              term: 'Semester 2',
+              status: 'upcoming',
+              dates: '18 Jan 2027 – 17 May 2027',
+              progress: 0,
+              leader: 'Dr Fiona MacLeod',
+              color: '#0369a1',
+              accent: '#7dd3fc',
+              summary: 'Exploratory data analysis, descriptive statistics, and clear visual storytelling.',
+              topics: [
+                {
+                  title: '1: Ethics in Data Visualisation',
+                  week: 'Semester 2 Preview',
+                  completed: false,
+                  body: 'Avoiding misleading axes and choosing accessible colour palettes for charts.'
+                }
+              ],
+              assessments: [
+                {
+                  id: 'ASM-COM432-1',
+                  title: 'Data Story Report (100%)',
+                  dueDate: '2027-05-14',
+                  dueDisplay: 'Friday, 14 May 2027, 16:00',
+                  weight: '100%',
+                  type: 'Report',
+                  status: 'Not started',
+                  draftNote: '',
+                  brief: 'Clean and analyse an open UK transport dataset and present three accessible visualisations.'
+                }
+              ],
+              participants: [
+                { name: 'Dr Fiona MacLeod', role: 'Module Leader', group: 'All groups', active: '4 days ago' },
+                { name: 'Alex Taylor', role: 'Student', group: 'Unassigned', active: 'Online now' }
+              ]
+            }
+          ],
+          libraryItems: [
+            {
+              id: 'LIB-1',
+              title: 'The Design of Everyday Things (Revised Edition)',
+              author: 'Don Norman',
+              type: 'E-book',
+              subject: 'UX Design',
+              module: 'COM416',
+              availability: 'Available online (unlimited licences)',
+              saved: true
+            },
+            {
+              id: 'LIB-2',
+              title: 'Don\'t Make Me Think, Revisited: Web & Mobile Usability',
+              author: 'Steve Krug',
+              type: 'E-book',
+              subject: 'UX Design',
+              module: 'COM416',
+              availability: 'Available online',
+              saved: false
+            },
+            {
+              id: 'LIB-3',
+              title: 'WCAG 2.2 Quick Reference & Contrast Checklist',
+              author: 'W3C Web Accessibility Initiative',
+              type: 'Subject Guide',
+              subject: 'UX Design',
+              module: 'COM416',
+              availability: 'Open access guide',
+              saved: true
+            },
+            {
+              id: 'LIB-4',
+              title: 'Automate the Boring Stuff with Python',
+              author: 'Al Sweigart',
+              type: 'E-book',
+              subject: 'Programming',
+              module: 'COM411',
+              availability: 'Available online',
+              saved: false
+            },
+            {
+              id: 'LIB-5',
+              title: 'Computer Networking: A Top-Down Approach (Journal Review)',
+              author: 'J. Kurose & K. Ross',
+              type: 'Journal',
+              subject: 'Networks',
+              module: 'COM412',
+              availability: 'Peer-reviewed PDF',
+              saved: false
+            },
+            {
+              id: 'LIB-6',
+              title: 'Harbourside Cite Them Right: Harvard Referencing Guide',
+              author: 'Academic Skills Team',
+              type: 'Subject Guide',
+              subject: 'Study Skills',
+              module: 'All modules',
+              availability: 'Interactive guide',
+              saved: false
+            }
+          ],
+          timetable: [
+            {
+              id: 'TT-1',
+              day: 'Monday',
+              time: '09:30 – 11:00',
+              module: 'COM416 User Experience',
+              session: 'Lecture: Usability & Accessibility',
+              room: 'RM302 (Reginald Mitchell)',
+              status: 'Checked in',
+              absenceReason: '',
+              absenceNotes: ''
+            },
+            {
+              id: 'TT-2',
+              day: 'Tuesday',
+              time: '11:15 – 13:00',
+              module: 'COM411 Problem Solving Through Programming',
+              session: 'Practical Lab 1',
+              room: 'JH104 (Computing Lab)',
+              status: 'Not recorded',
+              absenceReason: '',
+              absenceNotes: ''
+            },
+            {
+              id: 'TT-3',
+              day: 'Wednesday',
+              time: '14:00 – 16:00',
+              module: 'COM416 User Experience',
+              session: 'UX Studio Workshop',
+              room: 'TS210 (Design Studio)',
+              status: 'Not recorded',
+              absenceReason: '',
+              absenceNotes: ''
+            },
+            {
+              id: 'TT-4',
+              day: 'Thursday',
+              time: '10:00 – 12:00',
+              module: 'COM412 Networks & Security',
+              session: 'Packet Capture Lab',
+              room: 'JH202 (Networking Lab)',
+              status: 'Not recorded',
+              absenceReason: '',
+              absenceNotes: ''
+            },
+            {
+              id: 'TT-5',
+              day: 'Friday',
+              time: '13:30 – 15:00',
+              module: 'COM411 Problem Solving Through Programming',
+              session: 'Seminar & Code Review',
+              room: 'RM108 (Seminar Room)',
+              status: 'Not recorded',
+              absenceReason: '',
+              absenceNotes: ''
+            }
+          ]
+        };
+      }
+
+      let state = getInitialState();
+      let activeModalAssessment = null; // { courseId, assessmentId }
+      let activeAbsenceSessionId = null;
+
+      // ==================== HELPERS ====================
+      function showToast(message, tone) {
+        const region = document.getElementById('toast-region');
+        const toast = document.createElement('div');
+        toast.className = 'notification ' + (tone || 'is-dark') + ' mb-2';
+        toast.setAttribute('role', 'status');
+        toast.innerHTML =
+          '<button type="button" class="delete" aria-label="Dismiss notification"></button>' +
+          '<span>' + escapeHtml(message) + '</span>';
+
+        toast.querySelector('.delete').addEventListener('click', function () {
+          toast.remove();
+        });
+        region.appendChild(toast);
+
+        setTimeout(function () {
+          if (toast.parentNode) {
+            toast.remove();
+          }
+        }, 4000);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getCourseById(id) {
+        return state.courses.find(function (c) { return c.id === id; }) || state.courses[0];
+      }
+
+      function generateCourseCoverSvg(course) {
+        return (
+          '<svg class="course-cover-svg" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<rect width="400" height="120" fill="' + course.color + '"/>' +
+          '<circle cx="340" cy="25" r="70" fill="' + course.accent + '" fill-opacity="0.28"/>' +
+          '<circle cx="65" cy="110" r="55" fill="#ffffff" fill-opacity="0.14"/>' +
+          '<path d="M0 95 Q 110 55, 220 90 T 400 75 L 400 120 L 0 120 Z" fill="#0f172a" fill-opacity="0.22"/>' +
+          '<text x="20" y="34" fill="#ffffff" font-size="14" font-weight="700" font-family="sans-serif">' + escapeHtml(course.id) + '</text>' +
+          '</svg>'
+        );
+      }
+
+      // ==================== NAVIGATION & BREADCRUMB ====================
+      const screenTitles = {
+        home: 'Home',
+        library: 'Library',
+        settings: 'Settings',
+        courses: 'Course pages',
+        timetable: 'Time table'
+      };
+
+      function navigateTo(screenName) {
+        if (!screenTitles[screenName]) return;
+        state.currentScreen = screenName;
+
+        document.querySelectorAll('.app-screen').forEach(function (sec) {
+          sec.classList.remove('is-active');
+        });
+        document.getElementById('screen-' + screenName).classList.add('is-active');
+
+        document.querySelectorAll('.navbar-item[data-nav]').forEach(function (link) {
+          if (link.getAttribute('data-nav') === screenName) {
+            link.classList.add('is-active-screen');
+          } else {
+            link.classList.remove('is-active-screen');
+          }
+        });
+
+        // Close mobile burger if open
+        const burger = document.querySelector('.navbar-burger');
+        const menu = document.getElementById('primary-navbar-menu');
+        if (burger && menu) {
+          burger.classList.remove('is-active');
+          burger.setAttribute('aria-expanded', 'false');
+          menu.classList.remove('is-active');
+        }
+
+        renderBreadcrumb();
+        renderCurrentScreen();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderBreadcrumb() {
+        const bc = document.getElementById('app-breadcrumb');
+        if (state.currentScreen === 'home') {
+          bc.innerHTML = '<li class="is-active"><a href="#home" aria-current="page">Home</a></li>';
+        } else if (state.currentScreen === 'courses') {
+          if (!state.activeCourseId) {
+            bc.innerHTML =
+              '<li><a href="#home" data-nav="home">Home</a></li>' +
+              '<li class="is-active"><a href="#courses" aria-current="page">Course pages</a></li>';
+          } else {
+            const course = getCourseById(state.activeCourseId);
+            bc.innerHTML =
+              '<li><a href="#home" data-nav="home">Home</a></li>' +
+              '<li><a href="#courses" data-nav="courses">Course pages</a></li>' +
+              '<li class="is-active"><a href="#course-' + escapeHtml(course.id) + '" aria-current="page">' + escapeHtml(course.title) + '</a></li>';
+          }
+        } else {
+          bc.innerHTML =
+            '<li><a href="#home" data-nav="home">Home</a></li>' +
+            '<li class="is-active"><a href="#' + state.currentScreen + '" aria-current="page">' + escapeHtml(screenTitles[state.currentScreen]) + '</a></li>';
+        }
+      }
+
+      function renderCurrentScreen() {
+        if (state.currentScreen === 'home') {
+          applyLayoutSettings();
+          renderTimeline();
+          renderHomeCourses();
+        } else if (state.currentScreen === 'library') {
+          renderLibrary();
+        } else if (state.currentScreen === 'settings') {
+          syncSettingsForm();
+        } else if (state.currentScreen === 'courses') {
+          renderCoursePage();
+        } else if (state.currentScreen === 'timetable') {
+          renderTimetable();
+        }
+      }
+
+      // ==================== SCREEN 1: HOME ====================
+      function applyLayoutSettings() {
+        const s = state.settings;
+
+        // Density
+        if (s.density === 'compact') {
+          document.body.classList.add('is-compact-density');
+        } else {
+          document.body.classList.remove('is-compact-density');
+        }
+
+        // Welcome banner & Timeline visibility
+        document.getElementById('home-welcome-banner').hidden = !s.showWelcome;
+        document.getElementById('home-notice').hidden = !state.showNotice;
+
+        const timelineCol = document.getElementById('container-timeline');
+        const coursesCol = document.getElementById('container-courses');
+        const wrapper = document.getElementById('home-containers-wrapper');
+
+        timelineCol.hidden = !s.showTimeline;
+
+        // Arrangement
+        timelineCol.className = 'column';
+        coursesCol.className = 'column';
+
+        if (s.arrangement === 'side-by-side' && s.showTimeline) {
+          timelineCol.classList.add('is-5-desktop', 'is-12-tablet');
+          coursesCol.classList.add('is-7-desktop', 'is-12-tablet');
+          wrapper.appendChild(timelineCol);
+          wrapper.appendChild(coursesCol);
+        } else if (s.arrangement === 'courses-first') {
+          timelineCol.classList.add('is-12');
+          coursesCol.classList.add('is-12');
+          wrapper.appendChild(coursesCol);
+          wrapper.appendChild(timelineCol);
+        } else {
+          timelineCol.classList.add('is-12');
+          coursesCol.classList.add('is-12');
+          wrapper.appendChild(timelineCol);
+          wrapper.appendChild(coursesCol);
+        }
+
+        document.getElementById('quick-layout-select').value = s.courseLayout;
+      }
+
+      function getAllDeadlines() {
+        const list = [];
+        state.courses.forEach(function (course) {
+          course.assessments.forEach(function (asm) {
+            list.push({
+              courseId: course.id,
+              courseTitle: course.title,
+              assessment: asm
+            });
+          });
+        });
+        list.sort(function (a, b) {
+          return a.assessment.dueDate.localeCompare(b.assessment.dueDate);
+        });
+        return list;
+      }
+
+      function renderTimeline() {
+        const container = document.getElementById('timeline-list');
+        const filterVal = document.getElementById('timeline-filter').value;
+        const searchVal = document.getElementById('timeline-search').value.trim().toLowerCase();
+
+        let items = getAllDeadlines().filter(function (entry) {
+          const asm = entry.assessment;
+          if (filterVal === '7days' && asm.dueDate > '2026-12-20') return false;
+          if (filterVal === 'pending' && asm.status === 'Submitted') return false;
+          if (searchVal) {
+            const hay = (asm.title + ' ' + entry.courseTitle + ' ' + asm.type).toLowerCase();
+            if (hay.indexOf(searchVal) === -1) return false;
+          }
+          return true;
+        });
+
+        if (items.length === 0) {
+          container.innerHTML = '<p class="text-muted-aa">No deadlines match your current filter.</p>';
+          return;
+        }
+
+        container.innerHTML = items.map(function (entry) {
+          const asm = entry.assessment;
+          let tagClass = 'is-light';
+          if (asm.status === 'Due soon') tagClass = 'is-danger is-light';
+          else if (asm.status === 'Draft saved') tagClass = 'is-info is-light';
+          else if (asm.status === 'Submitted') tagClass = 'is-success is-light';
+
+          return (
+            '<div class="box mb-3 p-3" style="border: 1px solid #e2e8f0; box-shadow: none;">' +
+              '<div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap" style="gap: 0.75rem;">' +
+                '<div>' +
+                  '<p class="is-size-7 text-muted-aa mb-1">' + escapeHtml(asm.dueDisplay) + ' &bull; ' + escapeHtml(asm.type) + '</p>' +
+                  '<h3 class="is-size-6 has-text-weight-bold mb-1">' + escapeHtml(asm.title) + '</h3>' +
+                  '<p class="is-size-7 text-muted-aa mb-0">' + escapeHtml(entry.courseTitle) + '</p>' +
+                '</div>' +
+                '<div class="is-flex is-align-items-center" style="gap: 0.5rem;">' +
+                  '<span class="tag ' + tagClass + '">' + escapeHtml(asm.status) + '</span>' +
+                  '<button type="button" class="button is-small is-primary is-outlined" data-open-deadline="' + escapeHtml(entry.courseId) + '|' + escapeHtml(asm.id) + '">' +
+                    'View details' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderHomeCourses() {
+        const container = document.getElementById('home-courses-container');
+        const filterVal = document.getElementById('course-filter').value;
+        const searchVal = document.getElementById('course-search').value.trim().toLowerCase();
+        const layout = state.settings.courseLayout;
+        const showProgress = state.settings.showProgress;
+
+        const filtered = state.courses.filter(function (c) {
+          if (filterVal !== 'all' && c.status !== filterVal) return false;
+          if (searchVal) {
+            const hay = (c.title + ' ' + c.code + ' ' + c.leader).toLowerCase();
+            if (hay.indexOf(searchVal) === -1) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<p class="text-muted-aa">No courses match your search.</p>';
+          return;
+        }
+
+        if (layout === 'list') {
+          container.innerHTML = filtered.map(function (c) {
+            return (
+              '<div class="box mb-3 p-3" style="border: 1px solid #e2e8f0; box-shadow: none;">' +
+                '<div class="columns is-vcentered">' +
+                  '<div class="column is-2">' +
+                    '<div style="border-radius: 6px; overflow: hidden;">' + generateCourseCoverSvg(c) + '</div>' +
+                  '</div>' +
+                  '<div class="column is-7">' +
+                    '<p class="is-size-7 text-muted-aa mb-1">' + escapeHtml(c.code) + ' &bull; ' + escapeHtml(c.dates) + '</p>' +
+                    '<h3 class="title is-5 mb-1">' + escapeHtml(c.title) + '</h3>' +
+                    '<p class="is-size-7 text-muted-aa mb-2">' + escapeHtml(c.summary) + '</p>' +
+                    (showProgress
+                      ? '<progress class="progress is-small is-primary mb-1" value="' + c.progress + '" max="100">' + c.progress + '%</progress>' +
+                        '<span class="is-size-7 text-muted-aa">' + c.progress + '% complete</span>'
+                      : '') +
+                  '</div>' +
+                  '<div class="column is-3 has-text-right-tablet">' +
+                    '<button type="button" class="button is-primary is-small" data-open-course="' + escapeHtml(c.id) + '">Open course</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        } else if (layout === 'summary') {
+          container.innerHTML =
+            '<div class="table-container">' +
+              '<table class="table is-fullwidth is-striped is-hoverable">' +
+                '<thead><tr><th scope="col">Module</th><th scope="col">Term</th><th scope="col">Leader</th>' +
+                (showProgress ? '<th scope="col">Progress</th>' : '') +
+                '<th scope="col">Action</th></tr></thead>' +
+                '<tbody>' +
+                filtered.map(function (c) {
+                  return (
+                    '<tr>' +
+                      '<td><strong>' + escapeHtml(c.title) + '</strong><br><span class="is-size-7 text-muted-aa">' + escapeHtml(c.code) + '</span></td>' +
+                      '<td>' + escapeHtml(c.term) + '</td>' +
+                      '<td>' + escapeHtml(c.leader) + '</td>' +
+                      (showProgress ? '<td>' + c.progress + '%</td>' : '') +
+                      '<td><button type="button" class="button is-small is-primary is-outlined" data-open-course="' + escapeHtml(c.id) + '">Open</button></td>' +
+                    '</tr>'
+                  );
+                }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>';
+        } else {
+          // Grid layout (default)
+          const colSize = (state.settings.arrangement === 'side-by-side' && state.settings.showTimeline) ? 'is-6-desktop' : 'is-4-desktop';
+          container.innerHTML =
+            '<div class="columns is-multiline">' +
+            filtered.map(function (c) {
+              return renderCourseCardHtml(c, showProgress, colSize);
+            }).join('') +
+            '</div>';
+        }
+      }
+
+      function renderCourseCardHtml(c, showProgress, colSize) {
+        return (
+          '<div class="column ' + (colSize || 'is-4-desktop') + ' is-6-tablet">' +
+            '<a href="#course-' + escapeHtml(c.id) + '" class="card course-card" data-open-course="' + escapeHtml(c.id) + '" style="text-decoration: none; color: inherit;" aria-label="Open ' + escapeHtml(c.title) + '">' +
+              '<div class="card-image">' + generateCourseCoverSvg(c) + '</div>' +
+              '<div class="card-content">' +
+                '<p class="is-size-7 text-muted-aa mb-1">' + escapeHtml(c.code) + '</p>' +
+                '<h3 class="title is-5 mb-2">' + escapeHtml(c.title) + '</h3>' +
+                '<p class="is-size-7 text-muted-aa mb-3">' + escapeHtml(c.summary) + '</p>' +
+                (showProgress
+                  ? '<progress class="progress is-small is-primary mb-1" value="' + c.progress + '" max="100">' + c.progress + '%</progress>' +
+                    '<p class="is-size-7 text-muted-aa">' + c.progress + '% complete &bull; ' + escapeHtml(c.term) + '</p>'
+                  : '<p class="is-size-7 text-muted-aa">' + escapeHtml(c.dates) + '</p>') +
+              '</div>' +
+            '</a>' +
+          '</div>'
+        );
+      }
+
+      // ==================== SCREEN 2: LIBRARY ====================
+      function renderLibrary() {
+        const container = document.getElementById('library-results');
+        const searchVal = document.getElementById('library-search').value.trim().toLowerCase();
+        const subjectVal = document.getElementById('library-subject').value;
+        const tabVal = state.libraryTab;
+
+        const filtered = state.libraryItems.filter(function (item) {
+          if (tabVal !== 'all' && item.type !== tabVal) return false;
+          if (subjectVal !== 'all' && item.subject !== subjectVal) return false;
+          if (state.savedLibraryOnly && !item.saved) return false;
+          if (searchVal) {
+            const hay = (item.title + ' ' + item.author + ' ' + item.module).toLowerCase();
+            if (hay.indexOf(searchVal) === -1) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="column is-12"><p class="text-muted-aa">No library resources match your filter.</p></div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (item) {
+          return (
+            '<div class="column is-6-desktop is-12-tablet">' +
+              '<div class="box" style="border: 1px solid #e2e8f0; height: 100%;">' +
+                '<div class="is-flex is-justify-content-space-between is-align-items-start mb-2">' +
+                  '<span class="tag is-info is-light">' + escapeHtml(item.type) + '</span>' +
+                  '<span class="tag is-light">' + escapeHtml(item.module) + '</span>' +
+                '</div>' +
+                '<h2 class="title is-5 mb-1">' + escapeHtml(item.title) + '</h2>' +
+                '<p class="is-size-7 text-muted-aa mb-2">By ' + escapeHtml(item.author) + ' &bull; ' + escapeHtml(item.availability) + '</p>' +
+                '<div class="buttons mt-3">' +
+                  '<button type="button" class="button is-small ' + (item.saved ? 'is-primary' : 'is-light') + '" data-toggle-lib-save="' + escapeHtml(item.id) + '">' +
+                    (item.saved ? 'Saved to reading list' : 'Save to reading list') +
+                  '</button>' +
+                  '<button type="button" class="button is-small is-link is-light" data-unimplemented="Full-text e-book reader">' +
+                    'Read online' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // ==================== SCREEN 3: SETTINGS ====================
+      function syncSettingsForm() {
+        const s = state.settings;
+        document.getElementById('setting-course-layout').value = s.courseLayout;
+        document.querySelector('input[name="dashboardArrangement"][value="' + s.arrangement + '"]').checked = true;
+        document.querySelector('input[name="densityMode"][value="' + s.density + '"]').checked = true;
+        document.getElementById('setting-show-welcome').checked = s.showWelcome;
+        document.getElementById('setting-show-timeline').checked = s.showTimeline;
+        document.getElementById('setting-show-progress').checked = s.showProgress;
+      }
+
+      function saveSettingsFromForm() {
+        state.settings.courseLayout = document.getElementById('setting-course-layout').value;
+        state.settings.arrangement = document.querySelector('input[name="dashboardArrangement"]:checked').value;
+        state.settings.density = document.querySelector('input[name="densityMode"]:checked').value;
+        state.settings.showWelcome = document.getElementById('setting-show-welcome').checked;
+        state.settings.showTimeline = document.getElementById('setting-show-timeline').checked;
+        state.settings.showProgress = document.getElementById('setting-show-progress').checked;
+        applyLayoutSettings();
+      }
+
+      // ==================== SCREEN 4: COURSE PAGES ====================
+      function renderCoursesDirectory() {
+        const grid = document.getElementById('courses-directory-grid');
+        const filterVal = document.getElementById('directory-filter').value;
+        const searchVal = document.getElementById('directory-search').value.trim().toLowerCase();
+
+        const filtered = state.courses.filter(function (c) {
+          if (filterVal !== 'all' && c.status !== filterVal) return false;
+          if (searchVal) {
+            const hay = (c.title + ' ' + c.code + ' ' + c.leader).toLowerCase();
+            if (hay.indexOf(searchVal) === -1) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="column is-12"><p class="text-muted-aa">No courses match your search.</p></div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (c) {
+          return renderCourseCardHtml(c, true, 'is-4-desktop');
+        }).join('');
+      }
+
+      function renderCoursePage() {
+        const directoryView = document.getElementById('courses-directory-view');
+        const detailView = document.getElementById('course-detail-view');
+
+        if (!state.activeCourseId) {
+          directoryView.hidden = false;
+          detailView.hidden = true;
+          renderCoursesDirectory();
+          return;
+        }
+
+        directoryView.hidden = true;
+        detailView.hidden = false;
+        const course = getCourseById(state.activeCourseId);
+
+        // Banner
+        document.getElementById('course-banner-code').textContent = course.code;
+        document.getElementById('course-page-heading').textContent = course.title;
+        document.getElementById('course-banner-meta').textContent =
+          'Module Leader: ' + course.leader + ' \u2022 ' + course.dates;
+
+        // Course switcher options
+        const switcher = document.getElementById('course-switcher');
+        switcher.innerHTML = state.courses.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '"' + (c.id === course.id ? ' selected' : '') + '>' + escapeHtml(c.title) + '</option>';
+        }).join('');
+
+        // Tabs state
+        document.querySelectorAll('[data-course-tab]').forEach(function (tabLink) {
+          const tabName = tabLink.getAttribute('data-course-tab');
+          const li = tabLink.parentElement;
+          const panel = document.getElementById('course-panel-' + tabName);
+          if (tabName === state.activeCourseTab) {
+            li.classList.add('is-active');
+            tabLink.setAttribute('aria-selected', 'true');
+            panel.hidden = false;
+          } else {
+            li.classList.remove('is-active');
+            tabLink.setAttribute('aria-selected', 'false');
+            panel.hidden = true;
+          }
+        });
+
+        // Modules & Topics
+        const topicMenu = document.getElementById('course-topic-menu');
+        if (state.activeTopicIndex >= course.topics.length) {
+          state.activeTopicIndex = 0;
+        }
+        topicMenu.innerHTML = course.topics.map(function (t, idx) {
+          const activeClass = idx === state.activeTopicIndex ? 'is-active' : '';
+          return (
+            '<li>' +
+              '<a href="#topic-' + idx + '" class="' + activeClass + '" data-topic-index="' + idx + '">' +
+                escapeHtml(t.title) +
+                (t.completed ? ' <span class="tag is-success is-light is-pulled-right">Done</span>' : '') +
+              '</a>' +
+            '</li>'
+          );
+        }).join('');
+
+        const activeTopic = course.topics[state.activeTopicIndex];
+        document.getElementById('course-topic-detail').innerHTML =
+          '<p class="is-size-7 text-muted-aa mb-1">' + escapeHtml(activeTopic.week) + '</p>' +
+          '<h2 class="title is-4 mb-3">' + escapeHtml(activeTopic.title) + '</h2>' +
+          '<p class="mb-4">' + escapeHtml(activeTopic.body) + '</p>' +
+          '<div class="buttons">' +
+            '<button type="button" class="button is-small ' + (activeTopic.completed ? 'is-success is-light' : 'is-primary') + '" id="toggle-topic-complete">' +
+              (activeTopic.completed ? 'Completed (click to mark incomplete)' : 'Mark topic as complete') +
+            '</button>' +
+            '<button type="button" class="button is-small is-light" data-unimplemented="Download lecture slides PDF">' +
+              'Download slides' +
+            '</button>' +
+          '</div>';
+
+        // Assessments
+        const asmList = document.getElementById('course-assessments-list');
+        asmList.innerHTML = course.assessments.map(function (asm) {
+          let tagClass = 'is-light';
+          if (asm.status === 'Due soon') tagClass = 'is-danger is-light';
+          else if (asm.status === 'Draft saved') tagClass = 'is-info is-light';
+          else if (asm.status === 'Submitted') tagClass = 'is-success is-light';
+
+          return (
+            '<div class="box mb-3" style="border: 1px solid #e2e8f0; box-shadow: none;">' +
+              '<div class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap" style="gap: 0.75rem;">' +
+                '<div>' +
+                  '<h3 class="title is-5 mb-1">' + escapeHtml(asm.title) + '</h3>' +
+                  '<p class="is-size-7 text-muted-aa mb-2">Due: ' + escapeHtml(asm.dueDisplay) + ' &bull; Weighting: ' + escapeHtml(asm.weight) + '</p>' +
+                  '<p class="is-size-7 mb-0">' + escapeHtml(asm.brief) + '</p>' +
+                '</div>' +
+                '<div class="is-flex is-align-items-center" style="gap: 0.5rem;">' +
+                  '<span class="tag ' + tagClass + '">' + escapeHtml(asm.status) + '</span>' +
+                  '<button type="button" class="button is-small is-primary" data-open-deadline="' + escapeHtml(course.id) + '|' + escapeHtml(asm.id) + '">' +
+                    (asm.status === 'Submitted' ? 'View / Withdraw' : 'Open submission') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Participants & Roles
+        renderParticipantsTable();
+      }
+
+      function renderParticipantsTable() {
+        const course = getCourseById(state.activeCourseId);
+        const roleFilter = document.getElementById('participant-role-filter').value;
+        const searchVal = document.getElementById('participant-search').value.trim().toLowerCase();
+
+        const rows = course.participants.filter(function (p) {
+          if (roleFilter !== 'all' && p.role !== roleFilter) return false;
+          if (searchVal) {
+            const hay = (p.name + ' ' + p.group + ' ' + p.role).toLowerCase();
+            if (hay.indexOf(searchVal) === -1) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('course-participants-tbody');
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="text-muted-aa">No participants match your filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(function (p) {
+          let roleClass = 'is-light';
+          if (p.role === 'Module Leader') roleClass = 'is-primary is-light';
+          else if (p.role === 'Lecturer') roleClass = 'is-info is-light';
+          else if (p.role === 'Peer Mentor') roleClass = 'is-warning is-light';
+
+          return (
+            '<tr>' +
+              '<td class="has-text-weight-semibold">' + escapeHtml(p.name) + '</td>' +
+              '<td><span class="tag ' + roleClass + '">' + escapeHtml(p.role) + '</span></td>' +
+              '<td>' + escapeHtml(p.group) + '</td>' +
+              '<td class="text-muted-aa">' + escapeHtml(p.active) + '</td>' +
+              '<td><button type="button" class="button is-small is-light" data-unimplemented="Direct messaging">Message</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      // ==================== SCREEN 5: TIME TABLE ====================
+      function renderTimetable() {
+        const dayFilter = document.getElementById('timetable-day-filter').value;
+        const checkedInCount = state.timetable.filter(function (s) { return s.status === 'Checked in'; }).length;
+        const absentCount = state.timetable.filter(function (s) { return s.status === 'Absent'; }).length;
+        const pendingCount = state.timetable.filter(function (s) { return s.status === 'Not recorded'; }).length;
+
+        document.getElementById('timetable-summary').innerHTML =
+          '<strong>This week\'s attendance:</strong> ' +
+          '<span class="tag is-success is-light ml-2">' + checkedInCount + ' Checked in</span> ' +
+          '<span class="tag is-danger is-light ml-1">' + absentCount + ' Absent</span> ' +
+          '<span class="tag is-light ml-1">' + pendingCount + ' Not recorded</span>';
+
+        const rows = state.timetable.filter(function (s) {
+          return dayFilter === 'all' || s.day === dayFilter;
+        });
+
+        const tbody = document.getElementById('timetable-tbody');
+        tbody.innerHTML = rows.map(function (s) {
+          let statusTag = '<span class="tag is-light">Not recorded</span>';
+          if (s.status === 'Checked in') {
+            statusTag = '<span class="tag is-success is-light">Checked in</span>';
+          } else if (s.status === 'Absent') {
+            statusTag =
+              '<span class="tag is-danger is-light">Absent (' + escapeHtml(s.absenceReason) + ')</span>' +
+              (s.absenceNotes ? '<br><span class="is-size-7 text-muted-aa">Note: ' + escapeHtml(s.absenceNotes) + '</span>' : '');
+          }
+
+          let actionsHtml = '';
+          if (s.status === 'Not recorded') {
+            actionsHtml =
+              '<div class="buttons are-small">' +
+                '<button type="button" class="button is-success" data-checkin="' + escapeHtml(s.id) + '">Check in</button>' +
+                '<button type="button" class="button is-danger is-outlined" data-open-absence="' + escapeHtml(s.id) + '">Record absence</button>' +
+              '</div>';
+          } else {
+            actionsHtml =
+              '<div class="buttons are-small">' +
+                (s.status === 'Absent'
+                  ? '<button type="button" class="button is-info is-light" data-open-absence="' + escapeHtml(s.id) + '">Edit reason</button>'
+                  : '') +
+                '<button type="button" class="button is-light" data-undo-attendance="' + escapeHtml(s.id) + '">Undo / change</button>' +
+              '</div>';
+          }
+
+          return (
+            '<tr>' +
+              '<td><strong>' + escapeHtml(s.day) + '</strong><br><span class="is-size-7 text-muted-aa">' + escapeHtml(s.time) + '</span></td>' +
+              '<td><strong>' + escapeHtml(s.module) + '</strong><br><span class="is-size-7 text-muted-aa">' + escapeHtml(s.session) + '</span></td>' +
+              '<td>' + escapeHtml(s.room) + '</td>' +
+              '<td>' + statusTag + '</td>' +
+              '<td>' + actionsHtml + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      // ==================== MODALS ====================
+      function openDeadlineModal(courseId, assessmentId) {
+        const course = getCourseById(courseId);
+        const asm = course.assessments.find(function (a) { return a.id === assessmentId; });
+        if (!asm) return;
+
+        activeModalAssessment = { courseId: courseId, assessmentId: assessmentId };
+        document.getElementById('deadline-modal-title').textContent = asm.title;
+        document.getElementById('deadline-modal-content').innerHTML =
+          '<p class="is-size-7 text-muted-aa mb-2">' + escapeHtml(course.title) + ' &bull; ' + escapeHtml(asm.type) + '</p>' +
+          '<p class="mb-2"><strong>Due:</strong> ' + escapeHtml(asm.dueDisplay) + ' &bull; <strong>Weighting:</strong> ' + escapeHtml(asm.weight) + '</p>' +
+          '<p class="mb-3"><strong>Current status:</strong> <span class="tag is-info is-light">' + escapeHtml(asm.status) + '</span></p>' +
+          '<div class="notification is-light p-3" style="border: 1px solid #cbd5e1;">' +
+            '<p class="has-text-weight-semibold mb-1">Assessment brief</p>' +
+            '<p class="is-size-7 mb-0">' + escapeHtml(asm.brief) + '</p>' +
+          '</div>';
+
+        const noteInput = document.getElementById('submission-note');
+        noteInput.value = asm.draftNote || '';
+        document.getElementById('submission-error').hidden = true;
+        document.getElementById('btn-withdraw-work').hidden = (asm.status !== 'Submitted');
+
+        document.getElementById('deadline-modal').classList.add('is-active');
+        noteInput.focus();
+      }
+
+      function openAbsenceModal(sessionId) {
+        const session = state.timetable.find(function (s) { return s.id === sessionId; });
+        if (!session) return;
+
+        activeAbsenceSessionId = sessionId;
+        document.getElementById('absence-session-label').textContent =
+          session.day + ' (' + session.time + ') \u2014 ' + session.module + ': ' + session.session;
+        document.getElementById('absence-reason').value = session.absenceReason || '';
+        document.getElementById('absence-notes').value = session.absenceNotes || '';
+        document.getElementById('absence-error').hidden = true;
+
+        document.getElementById('absence-modal').classList.add('is-active');
+        document.getElementById('absence-reason').focus();
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('is-active');
+      }
+
+      // ==================== EVENT DELEGATION ====================
+      document.addEventListener('click', function (e) {
+        // Navigation links
+        const navTarget = e.target.closest('[data-nav]');
+        if (navTarget) {
+          e.preventDefault();
+          const dest = navTarget.getAttribute('data-nav');
+          if (dest === 'courses') {
+            state.activeCourseId = null;
+          }
+          navigateTo(dest);
+          return;
+        }
+
+        // Unimplemented features
+        const unimpl = e.target.closest('[data-unimplemented]');
+        if (unimpl) {
+          e.preventDefault();
+          showToast('This part isn\'t in the prototype yet.', 'is-warning is-light');
+          return;
+        }
+
+        // Open Course from card
+        const openCourse = e.target.closest('[data-open-course]');
+        if (openCourse) {
+          e.preventDefault();
+          state.activeCourseId = openCourse.getAttribute('data-open-course');
+          state.activeCourseTab = 'modules';
+          state.activeTopicIndex = 0;
+          navigateTo('courses');
+          return;
+        }
+
+        // Open Deadline modal
+        const openDeadline = e.target.closest('[data-open-deadline]');
+        if (openDeadline) {
+          const parts = openDeadline.getAttribute('data-open-deadline').split('|');
+          openDeadlineModal(parts[0], parts[1]);
+          return;
+        }
+
+        // Close modal
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          closeModal(closeBtn.getAttribute('data-close-modal'));
+          return;
+        }
+
+        // Library tabs
+        const libTab = e.target.closest('[data-lib-tab]');
+        if (libTab) {
+          e.preventDefault();
+          state.libraryTab = libTab.getAttribute('data-lib-tab');
+          document.querySelectorAll('[data-lib-tab]').forEach(function (t) {
+            t.parentElement.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          libTab.parentElement.classList.add('is-active');
+          libTab.setAttribute('aria-selected', 'true');
+          renderLibrary();
+          return;
+        }
+
+        // Library save toggle
+        const libSave = e.target.closest('[data-toggle-lib-save]');
+        if (libSave) {
+          const id = libSave.getAttribute('data-toggle-lib-save');
+          const item = state.libraryItems.find(function (i) { return i.id === id; });
+          if (item) {
+            item.saved = !item.saved;
+            renderLibrary();
+            showToast(item.saved ? 'Saved to your reading list.' : 'Removed from your reading list.', 'is-info is-light');
+          }
+          return;
+        }
+
+        // Course tabs
+        const courseTab = e.target.closest('[data-course-tab]');
+        if (courseTab) {
+          e.preventDefault();
+          state.activeCourseTab = courseTab.getAttribute('data-course-tab');
+          renderCoursePage();
+          return;
+        }
+
+        // Course topic selection
+        const topicLink = e.target.closest('[data-topic-index]');
+        if (topicLink) {
+          e.preventDefault();
+          state.activeTopicIndex = parseInt(topicLink.getAttribute('data-topic-index'), 10);
+          renderCoursePage();
+          return;
+        }
+
+        // Toggle topic completion
+        if (e.target.id === 'toggle-topic-complete') {
+          const course = getCourseById(state.activeCourseId);
+          const topic = course.topics[state.activeTopicIndex];
+          topic.completed = !topic.completed;
+          const doneCount = course.topics.filter(function (t) { return t.completed; }).length;
+          course.progress = Math.round((doneCount / course.topics.length) * 100);
+          renderCoursePage();
+          showToast(topic.completed ? 'Topic marked complete.' : 'Topic marked incomplete.', 'is-success is-light');
+          return;
+        }
+
+        // Timetable Check-in
+        const checkinBtn = e.target.closest('[data-checkin]');
+        if (checkinBtn) {
+          const sid = checkinBtn.getAttribute('data-checkin');
+          const session = state.timetable.find(function (s) { return s.id === sid; });
+          if (session) {
+            session.status = 'Checked in';
+            session.absenceReason = '';
+            session.absenceNotes = '';
+            renderTimetable();
+            showToast('Checked in to ' + session.module + '.', 'is-success is-light');
+          }
+          return;
+        }
+
+        // Timetable Open Absence Modal
+        const absenceBtn = e.target.closest('[data-open-absence]');
+        if (absenceBtn) {
+          openAbsenceModal(absenceBtn.getAttribute('data-open-absence'));
+          return;
+        }
+
+        // Timetable Undo / Change
+        const undoBtn = e.target.closest('[data-undo-attendance]');
+        if (undoBtn) {
+          const sid = undoBtn.getAttribute('data-undo-attendance');
+          const session = state.timetable.find(function (s) { return s.id === sid; });
+          if (session) {
+            session.status = 'Not recorded';
+            session.absenceReason = '';
+            session.absenceNotes = '';
+            renderTimetable();
+            showToast('Attendance cleared. You can now check in or record an absence.', 'is-info is-light');
+          }
+          return;
+        }
+      });
+
+      // Mobile navbar burger toggle
+      document.querySelector('.navbar-burger').addEventListener('click', function () {
+        const target = document.getElementById(this.getAttribute('data-target'));
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.classList.toggle('is-active');
+        this.setAttribute('aria-expanded', String(!expanded));
+        target.classList.toggle('is-active');
+      });
+
+      // Dismiss Home Notice
+      document.getElementById('dismiss-home-notice').addEventListener('click', function () {
+        state.showNotice = false;
+        document.getElementById('home-notice').hidden = true;
+      });
+
+      // Home filters & quick layout switcher
+      document.getElementById('timeline-filter').addEventListener('change', renderTimeline);
+      document.getElementById('timeline-search').addEventListener('input', renderTimeline);
+      document.getElementById('course-filter').addEventListener('change', renderHomeCourses);
+      document.getElementById('course-search').addEventListener('input', renderHomeCourses);
+      document.getElementById('quick-layout-select').addEventListener('change', function () {
+        state.settings.courseLayout = this.value;
+        renderHomeCourses();
+        showToast('Course layout updated.', 'is-info is-light');
+      });
+
+      // Library filters
+      document.getElementById('library-search').addEventListener('input', renderLibrary);
+      document.getElementById('library-subject').addEventListener('change', renderLibrary);
+      document.getElementById('library-saved-only-btn').addEventListener('click', function () {
+        state.savedLibraryOnly = !state.savedLibraryOnly;
+        this.setAttribute('aria-pressed', String(state.savedLibraryOnly));
+        this.classList.toggle('is-primary', state.savedLibraryOnly);
+        this.classList.toggle('is-light', !state.savedLibraryOnly);
+        renderLibrary();
+      });
+
+      // Settings form
+      document.getElementById('settings-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveSettingsFromForm();
+        showToast('Layout preferences saved.', 'is-success is-light');
+      });
+
+      document.getElementById('settings-apply-view-home').addEventListener('click', function () {
+        saveSettingsFromForm();
+        navigateTo('home');
+        showToast('Layout preferences applied.', 'is-success is-light');
+      });
+
+      document.getElementById('settings-restore-defaults').addEventListener('click', function () {
+        state.settings = getInitialState().settings;
+        syncSettingsForm();
+        applyLayoutSettings();
+        showToast('Layout settings restored to defaults.', 'is-info is-light');
+      });
+
+      // Course directory & switcher & participant filters
+      document.getElementById('btn-back-to-courses').addEventListener('click', function () {
+        state.activeCourseId = null;
+        renderBreadcrumb();
+        renderCoursePage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('directory-filter').addEventListener('change', renderCoursesDirectory);
+      document.getElementById('directory-search').addEventListener('input', renderCoursesDirectory);
+      document.getElementById('course-switcher').addEventListener('change', function () {
+        state.activeCourseId = this.value;
+        state.activeTopicIndex = 0;
+        renderBreadcrumb();
+        renderCoursePage();
+      });
+      document.getElementById('participant-role-filter').addEventListener('change', renderParticipantsTable);
+      document.getElementById('participant-search').addEventListener('input', renderParticipantsTable);
+
+      // Timetable day filter
+      document.getElementById('timetable-day-filter').addEventListener('change', renderTimetable);
+
+      // Assessment Modal Actions
+      function handleAssessmentSave(newStatus) {
+        if (!activeModalAssessment) return;
+        const noteInput = document.getElementById('submission-note');
+        const errorEl = document.getElementById('submission-error');
+        const val = noteInput.value.trim();
+        if (!val) {
+          errorEl.hidden = false;
+          noteInput.focus();
+          return;
+        }
+        errorEl.hidden = true;
+        const course = getCourseById(activeModalAssessment.courseId);
+        const asm = course.assessments.find(function (a) { return a.id === activeModalAssessment.assessmentId; });
+        if (asm) {
+          asm.draftNote = val;
+          asm.status = newStatus;
+          closeModal('deadline-modal');
+          renderCurrentScreen();
+          showToast(newStatus === 'Submitted' ? 'Coursework submitted.' : 'Draft saved.', 'is-success is-light');
+        }
+      }
+
+      document.getElementById('btn-save-draft').addEventListener('click', function () {
+        handleAssessmentSave('Draft saved');
+      });
+
+      document.getElementById('assessment-action-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        handleAssessmentSave('Submitted');
+      });
+
+      document.getElementById('btn-withdraw-work').addEventListener('click', function () {
+        if (!activeModalAssessment) return;
+        const course = getCourseById(activeModalAssessment.courseId);
+        const asm = course.assessments.find(function (a) { return a.id === activeModalAssessment.assessmentId; });
+        if (asm) {
+          asm.status = 'Draft saved';
+          closeModal('deadline-modal');
+          renderCurrentScreen();
+          showToast('Submission withdrawn back to draft so you can edit it.', 'is-info is-light');
+        }
+      });
+
+      document.getElementById('btn-open-course-from-modal').addEventListener('click', function () {
+        if (!activeModalAssessment) return;
+        state.activeCourseId = activeModalAssessment.courseId;
+        state.activeCourseTab = 'assessments';
+        closeModal('deadline-modal');
+        navigateTo('courses');
+      });
+
+      // Absence Modal Form
+      document.getElementById('absence-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const reasonEl = document.getElementById('absence-reason');
+        const notesEl = document.getElementById('absence-notes');
+        const errorEl = document.getElementById('absence-error');
+
+        if (!reasonEl.value) {
+          errorEl.hidden = false;
+          reasonEl.focus();
+          return;
+        }
+        errorEl.hidden = true;
+
+        const session = state.timetable.find(function (s) { return s.id === activeAbsenceSessionId; });
+        if (session) {
+          session.status = 'Absent';
+          session.absenceReason = reasonEl.value;
+          session.absenceNotes = notesEl.value.trim();
+          closeModal('absence-modal');
+          renderTimetable();
+          showToast('Absence recorded for ' + session.module + '.', 'is-info is-light');
+        }
+      });
+
+      // Escape key closes open modals
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal('deadline-modal');
+          closeModal('absence-modal');
+        }
+      });
+
+      // Reset Prototype Link in Footer
+      document.getElementById('reset-prototype-link').addEventListener('click', function (e) {
+        e.preventDefault();
+        state = getInitialState();
+        document.getElementById('timeline-filter').value = 'all';
+        document.getElementById('timeline-search').value = '';
+        document.getElementById('course-filter').value = 'all';
+        document.getElementById('course-search').value = '';
+        document.getElementById('library-search').value = '';
+        document.getElementById('library-subject').value = 'all';
+        document.getElementById('timetable-day-filter').value = 'all';
+        document.getElementById('participant-role-filter').value = 'all';
+        document.getElementById('participant-search').value = '';
+        navigateTo('home');
+        showToast('Prototype reset to initial state.', 'is-info is-light');
+      });
+
+      // ==================== INITIAL RENDER ====================
+      navigateTo('home');
+    })();
+  </script>
+
+
+</body></html>
