@@ -4,7 +4,7 @@
   <title>Harbour Learn — Student Online Learning Prototype</title>
   <!-- Official Bulma v1 CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
-  <style data-stitch-css-vh="bef284b118ef4ac1===
+  <style data-stitch-css-vh="2f3ddb07720ec7dc===
     /* Brand &amp; WCAG 2.2 AA Palette Overrides for Bulma v1 */
     :root {
       --brand-crimson: #b91c3b;
@@ -161,11 +161,38 @@
       -webkit-backdrop-filter: blur(12px) saturate(150%);
     }
 
-    /* Course Cover SVG Art */
-    .course-cover-svg {
+    /* Course Cover Image */
+    .course-cover-img {
       display: block;
       width: 100%;
-      height: 120px;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    /* Settings Cover Image Picker */
+    .cover-preset-btn {
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #ffffff;
+      width: 100%;
+      display: block;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .cover-preset-btn:hover {
+      transform: translateY(-2px);
+      border-color: #64748b;
+    }
+    .cover-preset-btn.is-selected {
+      border-color: var(--brand-crimson);
+      box-shadow: 0 0 0 2px rgba(185, 28, 59, 0.25);
+    }
+    .cover-preset-btn img {
+      display: block;
+      width: 100%;
+      height: 72px;
       object-fit: cover;
     }
 
@@ -407,11 +434,38 @@
       -webkit-backdrop-filter: blur(12px) saturate(150%);
     }
 
-    /* Course Cover SVG Art */
-    .course-cover-svg {
+    /* Course Cover Image */
+    .course-cover-img {
       display: block;
       width: 100%;
-      height: 120px;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    /* Settings Cover Image Picker */
+    .cover-preset-btn {
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #ffffff;
+      width: 100%;
+      display: block;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .cover-preset-btn:hover {
+      transform: translateY(-2px);
+      border-color: #64748b;
+    }
+    .cover-preset-btn.is-selected {
+      border-color: var(--brand-crimson);
+      box-shadow: 0 0 0 2px rgba(185, 28, 59, 0.25);
+    }
+    .cover-preset-btn img {
+      display: block;
+      width: 100%;
+      height: 72px;
       object-fit: cover;
     }
 
@@ -820,6 +874,54 @@
                 </div>
               </form>
             </div>
+
+            <!-- Course Card Cover Image Customisation -->
+            <div class="box mt-5">
+              <h2 class="title is-4 mb-1">Course Card Cover Images</h2>
+              <p class="is-size-7 text-muted-aa mb-4">Choose a different open-source cover image for any course card, or upload your own image.</p>
+
+              <div class="columns">
+                <div class="column is-7">
+                  <div class="field">
+                    <label for="setting-cover-course" class="label">Select course to update</label>
+                    <div class="control">
+                      <div class="select is-fullwidth">
+                        <select id="setting-cover-course"></select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="field mt-4">
+                    <label class="label">Choose from free cover gallery</label>
+                    <div id="setting-cover-gallery" class="columns is-multiline is-mobile"></div>
+                  </div>
+
+                  <div class="field mt-4">
+                    <label for="setting-cover-upload" class="label">Or upload a custom image from your device</label>
+                    <div class="control">
+                      <input id="setting-cover-upload" class="input is-small" type="file" accept="image/*">
+                    </div>
+                    <p class="help text-muted-aa">Images stay in memory in your browser and reset when you click Reset prototype.</p>
+                  </div>
+                </div>
+
+                <div class="column is-5">
+                  <p class="label">Live card preview</p>
+                  <div class="card course-card" style="height: auto;">
+                    <div class="card-image">
+                      <img id="setting-cover-preview" class="course-cover-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBgH7ePdzn_cDpodItNfyoWpQR1OuFDwEJvmjr1-XQInxCb12_aJmldNdOEhP1_8Znx-sIzsOcMudTgYZYaMhXclciI-JvMEuI4QsYnsJKI9Qnkk5Qq6_5V1qyn2bAwXT5mX2HlwtmaCzONAnCtSWcAvb6BLDnIbRTvlY8iYDkBO-USeRaWxEaqIY4oj_4X6DOJuNRcbv1TtriP_TXv9oD3OiTLE12CZDiCAcie8IjCQ25LnWLGHuP-7JY" alt="Course cover preview">
+                    </div>
+                    <div class="card-content">
+                      <p id="setting-cover-preview-code" class="is-size-7 text-muted-aa mb-1">COM416_A_SEM1_2026/27</p>
+                      <p id="setting-cover-preview-title" class="title is-5 mb-0">User Experience (COM416)</p>
+                    </div>
+                  </div>
+                  <div class="buttons mt-3">
+                    <button type="button" id="setting-cover-view-home" class="button is-small is-link is-light">View on Home</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1145,7 +1247,7 @@
   <!-- Toast Notification Region -->
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script>
+  <script data-stitch-original-script="c4b659011fe9ea02===../../images/cover_ux_design.jpg|||051a967e5ff9d648===../../images/cover_programming.jpg|||d2e981ec0a806551===../../images/cover_networks.jpg|||0459e44baeb6acd4===../../images/cover_web_tech.jpg|||29a80b598a79a637===../../images/cover_databases.jpg|||3f80a6a3d753ee30===../../images/cover_data_analysis.jpg|||ac394259e08318f4===../../images/cover_campus_library.jpg|||d5d67d51745d56e0===../../images/cover_design_studio.jpg|||c4b659011fe9ea02===../../images/cover_ux_design.jpg|||051a967e5ff9d648===../../images/cover_programming.jpg|||d2e981ec0a806551===../../images/cover_networks.jpg|||0459e44baeb6acd4===../../images/cover_web_tech.jpg|||29a80b598a79a637===../../images/cover_databases.jpg|||3f80a6a3d753ee30===../../images/cover_data_analysis.jpg">
     (function () {
       'use strict';
 
@@ -1167,6 +1269,16 @@
             showTimeline: true,
             showProgress: true
           },
+          coverGallery: [
+            { label: 'UX Collaboration', src: 'https://lh3.googleusercontent.com/aida/ALJJyrBgH7ePdzn_cDpodItNfyoWpQR1OuFDwEJvmjr1-XQInxCb12_aJmldNdOEhP1_8Znx-sIzsOcMudTgYZYaMhXclciI-JvMEuI4QsYnsJKI9Qnkk5Qq6_5V1qyn2bAwXT5mX2HlwtmaCzONAnCtSWcAvb6BLDnIbRTvlY8iYDkBO-USeRaWxEaqIY4oj_4X6DOJuNRcbv1TtriP_TXv9oD3OiTLE12CZDiCAcie8IjCQ25LnWLGHuP-7JY' },
+            { label: 'Programming Desk', src: 'https://lh3.googleusercontent.com/aida/ALJJyrDpJEFvwLVcQn5y5HunarJrwYn8X9D54xixxAtfn3ZylWMvkhyAosSG6wqhmvlWAh3oomw1KwTfkN7a1lcRwoXbLIeY8bokppaNXfMN8ZeyqUm4swg-3PPSzFrUqAN2LUN2AGG9sNkjZpk24sSC_0D7-o__q-uz16eRb4Z_n73RkKcaq5gtYX_YQP8fwT8o4myS7z2aoSR8kTZfTsZQuWMsW5Izl-dg0Y7p27Ugm47R0fMbxEyeY9kUmjeP_Q' },
+            { label: 'Networking Lab', src: 'https://lh3.googleusercontent.com/aida/ALJJyrDz2erjEINFST8YvxnjN52ghjzEQOX4G4kCJ0czdpF8pIm5g0fqBdCePVvxLynGeP5PYxLn5DvI-IdRgs7j0qL_-32tnjd1SLeTKVuquCVPnNxkfE-jl0-UGxImTeEl62S-10I2zJCICWeEcFQvX6Yg164VtdDmF3Mp3leajQL0yg_xG4h5OuncC2Zpj0Oa0AR7Cht4NEVsN4nQfACxtsGt6PzX4YC-IA08t8tjplSALunaZgeBy1WP' },
+            { label: 'Web Layout', src: 'https://lh3.googleusercontent.com/aida/ALJJyrD1Yqh-5TIuJktUyXZxUDX22EgHhPzX8iMhmFWASusJrstLPfQmSij8dpSktMoEOc9Bq7oTf-hBF_-V-2nS4dKnk8K3zxaj86ORLprjxZ2kLWPF_jJn_LLAnZDOXwvMKvLMS8oKBstY_siqt3c5uq7_Ni3jGvKqzGbk3bc33EVErH4GcAE00ZpulMZ0w124iQmUAaJOU9skTmmgZO8C0vqAtSqEzE2-7r4Ytmyb4GsZ-_tN5xcbvj0b_w' },
+            { label: 'Database Architecture', src: 'https://lh3.googleusercontent.com/aida/ALJJyrA_evZCNMmNiYnzaPNRhuyrf_amGkNzNcdJFtgiTxj167mHin3anau3lDvItRAM1HVyzKqhcZO5HrJ-zcw71HXUgvBzW6bfJ7xQ2nnzydytBsVXhh4EGkQg9nbIigS29nmb-dBl4Wr18WhE0dpfWITpx2OVP9gdkLuXz6HJWQmdAne1bl0kk9OqXDxsjlRBiOYmpVdw0q7u0_bkYER1om-QoA_pVRbYV0vxg6xyqNYENhEpAbafqGKGPA' },
+            { label: 'Data Charts', src: 'https://lh3.googleusercontent.com/aida/ALJJyrDAa3h-c5xPiuO-cZunyapwlCGoEe9Dv7Wn71f4eOp9t4LdtCcma7Zxv4IYw00F8Y2yOhQScelToNkq97nTgeeJ70-58GAEBqYfZrxjv9b8D8E2aLMONiFtes-Z5pHYdez2kj75Fr1u3XT5lnDfzmWWeDSTYv47JsxM4MOhw95xUFoHTTHQIh68W83ifsjjkskZ9Z9D8bsc9QdJKyvWsdyl24va-eSx_zwj7SMM-oH0MKsHJ5xPpWJY3ivDHm8F' },
+            { label: 'Campus Library', src: 'https://lh3.googleusercontent.com/aida/ALJJyrCSt8eTkl58k74JV7tkv9Gq_YD13MeT2ITnKtETGytrPwrZA2QErwRF43nkl2iYY0KvnAHW23VtAEQaTXjZJ1o12HwlZAmctU9s6-sBynU53TdFz9ku6Iefx34dOy7x3v2VMj1GJBWJqJUNPJFiAdfdLfxNvZeLvSAzv-td9clPtyaxOJB1g4h3EepaZwGOK0D20vi9MH2mIU0OBfHfgcsgHgEu3r_zfbR8C9eCe-6-dihB3btkbgaARSbyJTQyOw' },
+            { label: 'Design Studio', src: 'https://lh3.googleusercontent.com/aida/ALJJyrChiHFqv2a24mhZjTdGGRyROjU1Rzt2Wd_S-BPGcjY-9dbYEvS0ox35EJy5b4NLftLqWiKn3gifaLgGs38tAFzEWxAT2KjzfKvBZBY6J4KubHruTl6mpYgEW1ZYkdakYHqHmjEU6HjGfF5xf2F0FZjF6uSyP_QMLLmFpMpP1A4SdA6zfpm91fDJlGOCN_kNh_1019MQtQKDFdSNEUcANd6pJI4FOgUflqL5FRcmt_uBMgw7u27NBsbX-2Nkv2U' }
+          ],
           courses: [
             {
               id: 'COM416',
@@ -1179,6 +1291,8 @@
               leader: 'Dr Martin Reid',
               color: '#b91c3b',
               accent: '#fda4af',
+              coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrBgH7ePdzn_cDpodItNfyoWpQR1OuFDwEJvmjr1-XQInxCb12_aJmldNdOEhP1_8Znx-sIzsOcMudTgYZYaMhXclciI-JvMEuI4QsYnsJKI9Qnkk5Qq6_5V1qyn2bAwXT5mX2HlwtmaCzONAnCtSWcAvb6BLDnIbRTvlY8iYDkBO-USeRaWxEaqIY4oj_4X6DOJuNRcbv1TtriP_TXv9oD3OiTLE12CZDiCAcie8IjCQ25LnWLGHuP-7JY',
+              coverAlt: 'UX designers collaborating with sticky notes and wireframes on a wooden table',
               summary: 'Human-centred design, user research, prototyping, and WCAG 2.2 accessibility evaluation.',
               topics: [
                 {
@@ -1250,6 +1364,8 @@
               leader: 'Dr Eleanor Vance',
               color: '#1e3a8a',
               accent: '#93c5fd',
+              coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDpJEFvwLVcQn5y5HunarJrwYn8X9D54xixxAtfn3ZylWMvkhyAosSG6wqhmvlWAh3oomw1KwTfkN7a1lcRwoXbLIeY8bokppaNXfMN8ZeyqUm4swg-3PPSzFrUqAN2LUN2AGG9sNkjZpk24sSC_0D7-o__q-uz16eRb4Z_n73RkKcaq5gtYX_YQP8fwT8o4myS7z2aoSR8kTZfTsZQuWMsW5Izl-dg0Y7p27Ugm47R0fMbxEyeY9kUmjeP_Q',
+              coverAlt: 'Source code on a laptop screen at a tidy student study desk',
               summary: 'Algorithmic thinking, control structures, modular Python, and automated unit testing.',
               topics: [
                 {
@@ -1313,6 +1429,8 @@
               leader: 'Prof. David Kerr',
               color: '#0f766e',
               accent: '#5eead4',
+              coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDz2erjEINFST8YvxnjN52ghjzEQOX4G4kCJ0czdpF8pIm5g0fqBdCePVvxLynGeP5PYxLn5DvI-IdRgs7j0qL_-32tnjd1SLeTKVuquCVPnNxkfE-jl0-UGxImTeEl62S-10I2zJCICWeEcFQvX6Yg164VtdDmF3Mp3leajQL0yg_xG4h5OuncC2Zpj0Oa0AR7Cht4NEVsN4nQfACxtsGt6PzX4YC-IA08t8tjplSALunaZgeBy1WP',
+              coverAlt: 'Modern computer networking lab with glowing fibre optic patch cables',
               summary: 'OSI & TCP/IP models, subnetting, packet analysis, and foundational cyber security.',
               topics: [
                 {
@@ -1358,6 +1476,8 @@
               leader: 'Claire Bennett',
               color: '#6d28d9',
               accent: '#c4b5fd',
+              coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrD1Yqh-5TIuJktUyXZxUDX22EgHhPzX8iMhmFWASusJrstLPfQmSij8dpSktMoEOc9Bq7oTf-hBF_-V-2nS4dKnk8K3zxaj86ORLprjxZ2kLWPF_jJn_LLAnZDOXwvMKvLMS8oKBstY_siqt3c5uq7_Ni3jGvKqzGbk3bc33EVErH4GcAE00ZpulMZ0w124iQmUAaJOU9skTmmgZO8C0vqAtSqEzE2-7r4Ytmyb4GsZ-_tN5xcbvj0b_w',
+              coverAlt: 'Bright workspace with a desktop monitor displaying a responsive web layout grid',
               summary: 'Semantic HTML5, modern CSS layout, client-side JavaScript, and RESTful APIs.',
               topics: [
                 {
@@ -1396,6 +1516,8 @@
               leader: 'Tariq Mahmood',
               color: '#b45309',
               accent: '#fcd34d',
+              coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrA_evZCNMmNiYnzaPNRhuyrf_amGkNzNcdJFtgiTxj167mHin3anau3lDvItRAM1HVyzKqhcZO5HrJ-zcw71HXUgvBzW6bfJ7xQ2nnzydytBsVXhh4EGkQg9nbIigS29nmb-dBl4Wr18WhE0dpfWITpx2OVP9gdkLuXz6HJWQmdAne1bl0kk9OqXDxsjlRBiOYmpVdw0q7u0_bkYER1om-QoA_pVRbYV0vxg6xyqNYENhEpAbafqGKGPA',
+              coverAlt: 'Modern architectural glass and steel library shelves and data corridors',
               summary: 'Entity-relationship modelling, normalisation, SQL queries, and transaction safety.',
               topics: [
                 {
@@ -1434,6 +1556,8 @@
               leader: 'Dr Fiona MacLeod',
               color: '#0369a1',
               accent: '#7dd3fc',
+              coverImage: 'https://lh3.googleusercontent.com/aida/ALJJyrDAa3h-c5xPiuO-cZunyapwlCGoEe9Dv7Wn71f4eOp9t4LdtCcma7Zxv4IYw00F8Y2yOhQScelToNkq97nTgeeJ70-58GAEBqYfZrxjv9b8D8E2aLMONiFtes-Z5pHYdez2kj75Fr1u3XT5lnDfzmWWeDSTYv47JsxM4MOhw95xUFoHTTHQIh68W83ifsjjkskZ9Z9D8bsc9QdJKyvWsdyl24va-eSx_zwj7SMM-oH0MKsHJ5xPpWJY3ivDHm8F',
+              coverAlt: 'Tablet and notebook showing colourful statistical bar charts and trend graphs',
               summary: 'Exploratory data analysis, descriptive statistics, and clear visual storytelling.',
               topics: [
                 {
@@ -1625,13 +1749,7 @@
 
       function generateCourseCoverSvg(course) {
         return (
-          '<svg class="course-cover-svg" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-          '<rect width="400" height="120" fill="' + course.color + '"/>' +
-          '<circle cx="340" cy="25" r="70" fill="' + course.accent + '" fill-opacity="0.28"/>' +
-          '<circle cx="65" cy="110" r="55" fill="#ffffff" fill-opacity="0.14"/>' +
-          '<path d="M0 95 Q 110 55, 220 90 T 400 75 L 400 120 L 0 120 Z" fill="#0f172a" fill-opacity="0.22"/>' +
-          '<text x="20" y="34" fill="#ffffff" font-size="14" font-weight="700" font-family="sans-serif">' + escapeHtml(course.id) + '</text>' +
-          '</svg>'
+          '<img class="course-cover-img" src="' + escapeHtml(course.coverImage) + '" alt="' + escapeHtml(course.coverAlt || course.title) + '">'
         );
       }
 
@@ -1978,6 +2096,34 @@
         document.getElementById('setting-show-welcome').checked = s.showWelcome;
         document.getElementById('setting-show-timeline').checked = s.showTimeline;
         document.getElementById('setting-show-progress').checked = s.showProgress;
+        renderCoverSettingsPanel();
+      }
+
+      function renderCoverSettingsPanel() {
+        const courseSelect = document.getElementById('setting-cover-course');
+        const currentVal = courseSelect.value || state.courses[0].id;
+        courseSelect.innerHTML = state.courses.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '"' + (c.id === currentVal ? ' selected' : '') + '>' + escapeHtml(c.title) + '</option>';
+        }).join('');
+
+        const selectedCourse = getCourseById(courseSelect.value);
+        const previewImg = document.getElementById('setting-cover-preview');
+        previewImg.src = selectedCourse.coverImage;
+        previewImg.alt = selectedCourse.coverAlt || selectedCourse.title;
+        document.getElementById('setting-cover-preview-code').textContent = selectedCourse.code;
+        document.getElementById('setting-cover-preview-title').textContent = selectedCourse.title;
+
+        const gallery = document.getElementById('setting-cover-gallery');
+        gallery.innerHTML = state.coverGallery.map(function (item) {
+          const isSelected = selectedCourse.coverImage === item.src;
+          return (
+            '<div class="column is-3-desktop is-6-mobile">' +
+              '<button type="button" class="cover-preset-btn' + (isSelected ? ' is-selected' : '') + '" data-select-cover="' + escapeHtml(item.src) + '" data-select-cover-alt="' + escapeHtml(item.label) + '" title="' + escapeHtml(item.label) + '" aria-label="Use ' + escapeHtml(item.label) + ' image">' +
+                '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.label) + '">' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
       }
 
       function saveSettingsFromForm() {
@@ -2459,6 +2605,40 @@
         syncSettingsForm();
         applyLayoutSettings();
         showToast('Layout settings restored to defaults.', 'is-info is-light');
+      });
+
+      // Settings: Course Cover Image Customisation
+      document.getElementById('setting-cover-course').addEventListener('change', function () {
+        document.getElementById('setting-cover-upload').value = '';
+        renderCoverSettingsPanel();
+      });
+
+      document.getElementById('setting-cover-gallery').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-select-cover]');
+        if (!btn) return;
+        const course = getCourseById(document.getElementById('setting-cover-course').value);
+        course.coverImage = btn.getAttribute('data-select-cover');
+        course.coverAlt = btn.getAttribute('data-select-cover-alt');
+        renderCoverSettingsPanel();
+        showToast('Updated cover image for ' + course.id + '.', 'is-success is-light');
+      });
+
+      document.getElementById('setting-cover-upload').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const course = getCourseById(document.getElementById('setting-cover-course').value);
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          course.coverImage = ev.target.result;
+          course.coverAlt = 'Custom cover image for ' + course.title;
+          renderCoverSettingsPanel();
+          showToast('Uploaded custom cover image for ' + course.id + '.', 'is-success is-light');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('setting-cover-view-home').addEventListener('click', function () {
+        navigateTo('home');
       });
 
       // Course directory & switcher & participant filters

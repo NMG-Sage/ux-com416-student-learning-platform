@@ -6,14 +6,12 @@ A mobile-first student learning platform prototype created for UX (COM416). The 
 
 Download [`stitch_student_learning_platform_prototype.zip`](./stitch_student_learning_platform_prototype.zip), extract it, and open `code.html` in a modern browser.
 
-Once uploaded, the [HTML entry page](./index.html) can also be viewed from this repository while signed in to the NMG-Sage account.
-
-> The repository is private for now, so prototype links are restricted to approved repository collaborators.
+The [HTML entry page](./index.html) can be viewed directly in the browser.
 
 ## Project files
 
-- [`index.html`](./index.html) — extracted standalone prototype entry page.
-- [`stitch_student_learning_platform_prototype.zip`](./stitch_student_learning_platform_prototype.zip) — original supplied archive, preserved unchanged.
+- [`index.html`](./index.html) — standalone prototype entry page.
+- [`stitch_student_learning_platform_prototype.zip`](./stitch_student_learning_platform_prototype.zip) — original supplied archive.
 
 ## Run locally
 
